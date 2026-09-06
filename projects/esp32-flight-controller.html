@@ -101,6 +101,80 @@
     <div class="card-tech">
       <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span><span>Brushed Motor Control</span>
     </div>
+
+    <h2>Testing &amp; Validation</h2>
+    <p>
+      Firmware-commanded PWM parameters aren't guaranteed to match what
+      actually appears on the wire - clock divider quantization, LEDC
+      resolution limits, and switching noise can all separate "what the
+      code says" from "what the hardware does." Rather than eyeball the
+      motor-drive signal once on a scope, this was benched as a real
+      measurement problem: a duty-cycle sweep on the board's motor-drive
+      PWM, characterized with numbers instead of a single spot-check.
+    </p>
+
+    <h3>Method</h3>
+    <ul>
+      <li>ESP32-WROOM-32 (Arduino-ESP32 core, LEDC peripheral) driving a single PWM channel at a fixed 20kHz carrier, 8-bit duty resolution - the same peripheral and configuration used for motor drive on this board</li>
+      <li>Keysight DSOX1204A digital storage oscilloscope, 70MHz / 2GSa/s</li>
+      <li>For each commanded duty cycle: capture the waveform, record the scope's automatic frequency/duty measurements, then zoom into a flat region of the signal and measure peak-to-peak noise with manual cursors</li>
+    </ul>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th>Commanded Duty</th><th>Measured Duty</th><th>Duty Error (pts)</th><th>Noise (mV pk-pk)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>10%</td><td>9.77%</td><td>-0.23</td><td>80.0</td></tr>
+        <tr><td>25%</td><td>24.624%</td><td>-0.376</td><td>125.7</td></tr>
+        <tr><td>50%</td><td>49.624%</td><td>-0.376</td><td>81.0</td></tr>
+        <tr><td>75%</td><td>74.624%</td><td>-0.376</td><td>120.75</td></tr>
+        <tr><td>90%</td><td>89.47%</td><td>-0.53</td><td>82.0</td></tr>
+      </tbody>
+    </table>
+    <p>Frequency held at exactly 20.000kHz across every measurement, with no deviation observed at the scope's measurement resolution.</p>
+
+    <h3>Finding 1 - Duty cycle carries a systematic offset, flat in the middle, growing at the extremes</h3>
+    <p>
+      Measured duty consistently reads below commanded. Between 25% and
+      75% the offset is a constant -0.376 percentage points, essentially
+      identical at three widely spaced operating points; at the extremes
+      it shrinks toward zero at 10% (-0.23) and grows further at 90%
+      (-0.53). With 8-bit LEDC resolution, some commanded percentages
+      can't be hit exactly (25% quantizes to a true duty of 25.098%, not
+      25.000%), but that alone doesn't explain a bias identical across
+      three widely spaced duty values. A threshold-crossing bias in the
+      scope's own duty measurement, more pronounced on proportionally
+      narrow pulses, fits the pattern better - a hypothesis from the
+      data, not confirmed by isolating the exact mechanism.
+    </p>
+
+    <h3>Finding 2 - Noise amplitude is not monotonic with duty cycle</h3>
+    <p>
+      Noise measured on flat sections of the signal doesn't scale
+      linearly with duty; instead it forms a repeating pattern - roughly
+      80mV at 10%, 50%, and 90% duty, versus 121-126mV at 25% and 75%.
+      The near-identical readings at three widely separated duty values
+      (80.0 / 81.0 / 82.0mV) look like real, repeatable structure rather
+      than measurement scatter. All noise readings stay well below the
+      ~1.65V logic threshold for this 3.3V signal (3-8% of full swing at
+      worst), so none of it affects logic-level integrity in this
+      configuration. A plausible direction is that switching harmonics
+      interact differently with the measurement setup depending on how
+      close the duty cycle sits to a fraction like 1/4, 1/2, or 3/4 of
+      the period, but this hasn't been isolated experimentally.
+    </p>
+
+    <div class="project-gallery full-width">
+      <img src="../assets/img/esp32-flight-controller/pwm-bench-test.jpg" alt="Bench setup for the PWM verification test: ESP32 flight controller board under test, Keysight DSOX1204A oscilloscope, and bench power supply" />
+    </div>
+    <p class="img-caption">Bench setup for the duty-cycle sweep - Keysight DSOX1204A oscilloscope, board under test, and bench power supply.</p>
+
+    <h3>What's Next</h3>
+    <ul>
+      <li>Extend the runtime-configurable firmware (<code>SET_DUTY &lt;percent&gt;</code> over serial) so duty cycle can be swept live without reflashing</li>
+      <li>Investigate the noise pattern's root cause directly, likely via frequency-domain (FFT) analysis on the scope at the 25%/75% operating points versus 10%/50%/90%</li>
+    </ul>
   </div>
 
   <div class="project-pagination">
@@ -118,6 +192,8 @@
     <span>© 2026 Arnav Verma</span>
     <span>Built from scratch</span>
   </footer>
+
+  <div class="lightbox"><img src="" alt="" /></div>
 
   <script src="../main.js"></script>
 </body>
