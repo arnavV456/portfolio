@@ -323,3 +323,26 @@
   .project-gallery img { height: 220px; }
   .pagination-link { max-width: 100%; }
 }
+
+/* Code / terminal output in project write-ups */
+.project-body pre {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.6;
+  background: #0d1117;
+  color: #d1d9e0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  margin: 0 0 1.3rem;
+}
+.project-body pre .bad { color: #ff7b72; }
+.project-body pre .ok { color: #7ee787; }
+.project-cover video {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-tinted);
+}

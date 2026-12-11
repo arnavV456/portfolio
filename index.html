@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arnav Verma - Embedded Systems Engineer</title>
-  <meta name="description" content="Embedded systems engineer specializing in PCB design, embedded firmware, robotics, and autonomous UAV systems." />
+  <title>Arnav Verma - Embedded Systems &amp; UAV Engineer</title>
+  <meta name="description" content="Embedded systems and UAV engineer: PCB design, power electronics, firmware and autonomous UAV systems. Author of MAVForge, open-source tooling for custom MAVLink messages." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/" />
-  <meta property="og:title" content="Arnav Verma - Embedded Systems Engineer" />
-  <meta property="og:description" content="Embedded systems engineer specializing in PCB design, embedded firmware, robotics, and autonomous UAV systems." />
-  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-response-uav/cover.jpg" />
+  <meta property="og:title" content="Arnav Verma - Embedded Systems &amp; UAV Engineer" />
+  <meta property="og:description" content="Embedded systems and UAV engineer: PCB design, power electronics, firmware and autonomous UAV systems. Author of MAVForge, open-source tooling for custom MAVLink messages." />
+  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Arnav Verma - Embedded Systems Engineer" />
-  <meta name="twitter:description" content="Embedded systems engineer specializing in PCB design, embedded firmware, robotics, and autonomous UAV systems." />
-  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-response-uav/cover.jpg" />
+  <meta name="twitter:title" content="Arnav Verma - Embedded Systems &amp; UAV Engineer" />
+  <meta name="twitter:description" content="Embedded systems and UAV engineer: PCB design, power electronics, firmware and autonomous UAV systems. Author of MAVForge, open-source tooling for custom MAVLink messages." />
+  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
 
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +30,7 @@
     <a href="#" class="nav-logo">ARNAV VERMA</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
+      <li><a href="#open-source">Open source</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -45,13 +48,16 @@
   <header class="hero">
     <div class="hero-grid">
       <div class="hero-left">
-        <h1 class="hero-heading">
-          Embedded Systems Engineer<br/>
-          <span class="hero-heading-muted">From concept to deployed hardware.</span>
-        </h1>
+        <h1 class="hero-name">Arnav Verma</h1>
+        <p class="hero-title">Embedded systems &amp; UAV engineer</p>
         <p class="hero-sub">
-          I design embedded hardware and firmware for robotics, UAVs, industrial electronics and autonomous systems
+          I design embedded hardware and firmware for robotics, UAVs, industrial electronics and autonomous systems, from concept to deployed hardware.
         </p>
+        <ul class="hero-facts">
+          <li>Client projects delivered on Upwork</li>
+          <li>Heavy-lift UAV built and flown</li>
+          <li>Author of MAVForge</li>
+        </ul>
         <div class="hero-actions">
           <a href="#work" class="btn-primary">See my work</a>
           <a href="#contact" class="btn-secondary">Contact Me</a>
@@ -120,6 +126,44 @@
     </div>
   </section>
 
+
+  <!-- OPEN SOURCE -->
+  <section id="open-source" class="section">
+    <div class="container oss-grid">
+      <div class="oss-body">
+        <p class="eyebrow">Open source</p>
+        <h2 class="section-heading oss-name">MAVForge</h2>
+        <p>
+          MAVLink is the protocol ArduPilot and PX4 drones use to talk to ground stations and companion computers. Adding a custom message means keeping one definition identical across firmware, ground station and SDK; when they drift, messages are silently dropped.
+        </p>
+        <p>
+          MAVForge is a toolkit I build for that: design and validate messages in the browser, generate the ArduPilot, PX4, QGroundControl, Mission Planner, MAVSDK and Wireshark integrations, and diagnose why a message is dropped from a telemetry log.
+        </p>
+        <div class="featured-stats">
+          <div class="stat"><span class="stat-num">13</span><span class="stat-label">Upstream dialects verified</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Integrations generated</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">SITL</span><span class="stat-label">Tested in ArduPilot</span></div>
+        </div>
+        <div class="card-tech">
+          <span>Python</span><span>MAVLink</span><span>ArduPilot</span><span>PX4</span><span>Pyodide</span><span>Apache-2.0</span>
+        </div>
+        <div class="oss-actions">
+          <a href="https://arnavv456.github.io/mavforge/studio/" target="_blank" class="btn-primary">Try it in your browser ↗</a>
+          <a href="https://github.com/arnavV456/mavforge" target="_blank" class="btn-secondary">GitHub ↗</a>
+          <a href="projects/mavforge.html" class="btn-secondary">Details →</a>
+        </div>
+      </div>
+      <div>
+        <div class="oss-media">
+          <video src="assets/video/mavforge-studio.mp4" poster="assets/video/mavforge-studio-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="MAVForge studio flags a message ID that clashes with an upstream dialect, and one click picks a free one"></video>
+        </div>
+        <p class="oss-caption">The studio flags a message ID taken by an upstream dialect; one click picks a free one.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- WORK -->
   <section id="work" class="section section-tinted">
     <div class="container">
@@ -130,37 +174,36 @@
       </div>
 
       <div class="featured-row">
-
-        <!-- Isolated USB Radio-to-PC Interface - FEATURED (freelance/client) -->
-        <a class="project-card project-card--featured" href="projects/usb-radio-interface.html" data-tags="pcb freelance">
-          <div class="card-thumb"><img src="assets/img/usb-radio-interface/pcb-render.png" alt="Isolated USB Radio-to-PC Interface board" loading="lazy" /></div>
+        <!-- Disaster Management Drone - FEATURED -->
+        <a class="project-card project-card--featured" href="projects/disaster-response-uav.html" data-tags="uav embedded">
+          <div class="card-thumb"><img src="assets/img/disaster-response-uav/cover.webp" alt="Fully Autonomous Heavy-Lift UAV for Disaster Response" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
-              <span class="badge badge-gray">Freelance</span>
-              <span class="badge badge-green">PCB Design</span>
+              <span class="badge badge-blue">UAV</span>
+              <span class="badge badge-green">Embedded</span>
             </div>
-            <span class="card-year">2026</span>
+            <span class="card-year">2023–24</span>
           </div>
-          <h3>Isolated USB Radio-to-PC Interface</h3>
+          <h3>Fully Autonomous Heavy-Lift UAV for Disaster Response</h3>
           <p>
-            A fully-isolated USB-to-radio interface board built for a commercial telecom client, with drop-in Asterisk chan_usbradio compatibility.
+            A custom coaxial heavy-lift UAV with autonomous survivor detection and payload delivery - designed, built, and flight-tested end to end.
           </p>
           <div class="featured-stats">
-            <div class="stat"><span class="stat-num">ADuM3160</span><span class="stat-label">USB isolation</span></div>
+            <div class="stat"><span class="stat-num">22 min</span><span class="stat-label">Flight endurance</span></div>
             <div class="stat-divider"></div>
-            <div class="stat"><span class="stat-num">Dual-OS</span><span class="stat-label">PTT / COR control</span></div>
+            <div class="stat"><span class="stat-num">5 kg</span><span class="stat-label">Payload capacity</span></div>
             <div class="stat-divider"></div>
-            <div class="stat"><span class="stat-num">JLCPCB</span><span class="stat-label">Manufacturing-ready</span></div>
+            <div class="stat"><span class="stat-num">Autonomous</span><span class="stat-label">Detection & delivery</span></div>
           </div>
           <div class="card-tech">
-            <span>ADuM3160</span><span>CM119B</span><span>FT231X</span><span>KiCad</span><span>chan_usbradio</span>
+            <span>Pixhawk</span><span>Raspberry Pi</span><span>OpenCV</span><span>4G/LTE</span>
           </div>
         </a>
 
         <!-- Autonomous Container Inspection Drone - FEATURED -->
         <a class="project-card project-card--featured" href="projects/container-inspection.html" data-tags="freelance uav">
-          <div class="card-thumb"><img src="assets/img/container-inspection/cover.jpeg" alt="Autonomous Container Inspection Drone" loading="lazy" /></div>
+          <div class="card-thumb"><img src="assets/img/container-inspection/cover.webp" alt="Autonomous Container Inspection Drone" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
@@ -185,12 +228,39 @@
           </div>
         </a>
 
-        <!-- INA228 Precision Power Monitor - FEATURED -->
-        <a class="project-card project-card--featured" href="projects/ina228-power-monitor.html" data-tags="pcb power-electronics uav">
-          <div class="card-thumb"><img src="assets/img/ina228-power-monitor/pcb-render.png" alt="INA228 Precision Power Monitor board" loading="lazy" /></div>
+
+        <!-- Isolated USB Radio-to-PC Interface - FEATURED (freelance/client) -->
+        <a class="project-card project-card--featured" href="projects/usb-radio-interface.html" data-tags="pcb freelance">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-radio-interface/board.webp" alt="Isolated USB Radio-to-PC Interface board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
+              <span class="badge badge-gray">Freelance</span>
+              <span class="badge badge-green">PCB Design</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h3>Isolated USB Radio-to-PC Interface</h3>
+          <p>
+            A fully-isolated USB-to-radio interface board built for a commercial telecom client, with drop-in Asterisk chan_usbradio compatibility.
+          </p>
+          <div class="featured-stats">
+            <div class="stat"><span class="stat-num">ADuM3160</span><span class="stat-label">USB isolation</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">Dual-OS</span><span class="stat-label">PTT / COR control</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat"><span class="stat-num">JLCPCB</span><span class="stat-label">Manufacturing-ready</span></div>
+          </div>
+          <div class="card-tech">
+            <span>ADuM3160</span><span>CM119B</span><span>FT231X</span><span>KiCad</span><span>chan_usbradio</span>
+          </div>
+        </a>
+
+        <!-- INA228 Precision Power Monitor - FEATURED -->
+        <a class="project-card project-card--featured" href="projects/ina228-power-monitor.html" data-tags="pcb power-electronics uav">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/ina228-power-monitor/board.webp" alt="INA228 Precision Power Monitor board" loading="lazy" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
               <span class="badge badge-green">PCB Design</span>
               <span class="badge badge-blue">Power Electronics</span>
             </div>
@@ -212,41 +282,14 @@
           </div>
         </a>
 
-        <!-- ESP32 Brushed Quadcopter Flight Controller - FEATURED -->
-        <a class="project-card project-card--featured" href="projects/esp32-flight-controller.html" data-tags="uav embedded pcb">
-          <div class="card-thumb"><img src="assets/img/esp32-flight-controller/pcb-render.png" alt="ESP32 Brushed Quadcopter Flight Controller board" loading="lazy" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
-              <span class="badge badge-blue">UAV</span>
-              <span class="badge badge-green">Embedded</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>ESP32 Brushed Quadcopter Flight Controller</h3>
-          <p>
-            A ground-up custom flight controller built around the ESP32-WROOM-32, combining IMU sensing with direct brushed-motor MOSFET drive on a custom two-layer PCB - currently in hardware bring-up.
-          </p>
-          <div class="featured-stats">
-            <div class="stat"><span class="stat-num">ESP32-WROOM-32</span><span class="stat-label">Flight controller MCU</span></div>
-            <div class="stat-divider"></div>
-            <div class="stat"><span class="stat-num">MPU6500</span><span class="stat-label">6-axis IMU</span></div>
-            <div class="stat-divider"></div>
-            <div class="stat"><span class="stat-num">4× AO3400A</span><span class="stat-label">Brushed motor drive</span></div>
-          </div>
-          <div class="card-tech">
-            <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span><span>Brushed Motor Control</span>
-          </div>
-        </a>
-
         <!-- 6S UAV Power Distribution Board - FEATURED -->
         <a class="project-card project-card--featured" href="projects/6s-uav-pdb.html" data-tags="pcb power-electronics uav">
-          <div class="card-thumb"><img src="assets/img/6s-uav-pdb/pcb-render.png" alt="6S UAV Power Distribution Board" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/6s-uav-pdb/board.webp" alt="6S UAV Power Distribution Board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-green">PCB Design</span>
               <span class="badge badge-blue">Power Electronics</span>
+              <span class="badge badge-status">Design stage</span>
             </div>
             <span class="card-year">2026</span>
           </div>
@@ -266,30 +309,30 @@
           </div>
         </a>
 
-        <!-- Disaster Management Drone - FEATURED -->
-        <a class="project-card project-card--featured" href="projects/disaster-response-uav.html" data-tags="uav embedded">
-          <div class="card-thumb"><img src="assets/img/disaster-response-uav/cover.jpg" alt="Fully Autonomous Heavy-Lift UAV for Disaster Response" loading="lazy" /></div>
+        <!-- ESP32 Brushed Quadcopter Flight Controller - FEATURED -->
+        <a class="project-card project-card--featured" href="projects/esp32-flight-controller.html" data-tags="uav embedded pcb">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/esp32-flight-controller/board.webp" alt="ESP32 Brushed Quadcopter Flight Controller board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-blue">UAV</span>
               <span class="badge badge-green">Embedded</span>
+              <span class="badge badge-status">In bring-up</span>
             </div>
-            <span class="card-year">2023–24</span>
+            <span class="card-year">2026</span>
           </div>
-          <h3>Fully Autonomous Heavy-Lift UAV for Disaster Response</h3>
+          <h3>ESP32 Brushed Quadcopter Flight Controller</h3>
           <p>
-            A custom coaxial heavy-lift UAV with autonomous survivor detection and payload delivery - designed, built, and flight-tested end to end.
+            A ground-up custom flight controller built around the ESP32-WROOM-32, combining IMU sensing with direct brushed-motor MOSFET drive on a custom two-layer PCB - currently in hardware bring-up.
           </p>
           <div class="featured-stats">
-            <div class="stat"><span class="stat-num">22 min</span><span class="stat-label">Flight endurance</span></div>
+            <div class="stat"><span class="stat-num">ESP32-WROOM-32</span><span class="stat-label">Flight controller MCU</span></div>
             <div class="stat-divider"></div>
-            <div class="stat"><span class="stat-num">5 kg</span><span class="stat-label">Payload capacity</span></div>
+            <div class="stat"><span class="stat-num">MPU6500</span><span class="stat-label">6-axis IMU</span></div>
             <div class="stat-divider"></div>
-            <div class="stat"><span class="stat-num">Autonomous</span><span class="stat-label">Detection & delivery</span></div>
+            <div class="stat"><span class="stat-num">4× AO3400A</span><span class="stat-label">Brushed motor drive</span></div>
           </div>
           <div class="card-tech">
-            <span>Pixhawk</span><span>Raspberry Pi</span><span>OpenCV</span><span>4G/LTE</span>
+            <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span><span>Brushed Motor Control</span>
           </div>
         </a>
       </div>
@@ -364,6 +407,10 @@
         <h2 class="section-heading">Let's build<br/>something.</h2>
         <p class="contact-sub">
           Open to research collaborations, consulting, and interesting freelance projects.
+        </p>
+        <p class="contact-services">
+          Adding custom MAVLink messages to ArduPilot, PX4 or your ground station?
+          <a href="https://arnavv456.github.io/mavforge/services.html" target="_blank">I do MAVLink integration work ↗</a>
         </p>
       </div>
       <div class="contact-right">

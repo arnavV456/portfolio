@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects.html" />
   <meta property="og:title" content="All Projects - Arnav Verma" />
   <meta property="og:description" content="All projects by Arnav Verma - avionics, embedded systems, and autonomous UAV engineering." />
-  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-response-uav/cover.jpg" />
+  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="All Projects - Arnav Verma" />
   <meta name="twitter:description" content="All projects by Arnav Verma - avionics, embedded systems, and autonomous UAV engineering." />
-  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-response-uav/cover.jpg" />
+  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
 
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -62,15 +62,36 @@
            <button class="filter-btn" data-filter="pcb">PCB Design</button>
           <button class="filter-btn" data-filter="research">Research</button>
           <button class="filter-btn" data-filter="freelance">Freelance</button>
+          <button class="filter-btn" data-filter="opensource">Open source</button>
         </div>
       </div>
 
       <div class="projects-grid">
 
+        <!-- MAVForge (open source) -->
+        <a class="project-card" href="projects/mavforge.html" data-tags="opensource uav embedded">
+          <div class="card-thumb"><img src="assets/video/mavforge-studio-poster.webp" alt="MAVForge studio" loading="lazy" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-purple">Open source</span>
+              <span class="badge badge-blue">UAV</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h3>MAVForge: tooling for custom MAVLink messages</h3>
+          <p class="card-result">Validate · generate integrations · explain dropped messages</p>
+          <p>
+            Open-source toolkit to design and validate custom MAVLink messages, generate ArduPilot, PX4, QGroundControl, Mission Planner, MAVSDK and Wireshark integrations, and diagnose dropped messages from telemetry logs. Runs in the browser.
+          </p>
+          <div class="card-tech">
+            <span>Python</span><span>MAVLink</span><span>ArduPilot SITL</span><span>Pyodide</span><span>Apache-2.0</span>
+          </div>
+        </a>
+
 
         <!-- Isolated USB Radio-to-PC Interface (freelance/client) -->
         <a class="project-card" href="projects/usb-radio-interface.html" data-tags="pcb freelance">
-          <div class="card-thumb"><img src="assets/img/usb-radio-interface/pcb-render.png" alt="Isolated USB Radio-to-PC Interface board" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-radio-interface/board.webp" alt="Isolated USB Radio-to-PC Interface board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
@@ -91,10 +112,9 @@
 
         <!-- nRF52840 BLE Sensor Node -->
         <a class="project-card" href="projects/nrf-ble-sensor-node.html" data-tags="pcb embedded">
-          <div class="card-thumb"><img src="assets/img/nrf-ble-sensor-node/pcb-render.png" alt="nRF52840 BLE Sensor Node board" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/nrf-ble-sensor-node/board.webp" alt="nRF52840 BLE Sensor Node board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-green">PCB Design</span>
               <span class="badge badge-blue">Embedded</span>
             </div>
@@ -112,7 +132,7 @@
 
         <!-- Universal Isolated SMPS -->
         <a class="project-card" href="projects/universal-smps.html" data-tags="power-electronics pcb">
-          <div class="card-thumb"><img src="assets/img/universal-smps/pcb-top.png" alt="Universal Isolated SMPS" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/universal-smps/board.webp" alt="Universal Isolated SMPS" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-blue">Power Electronics</span>
@@ -136,12 +156,12 @@
 
         <!-- ESP32 Brushed Quadcopter Flight Controller -->
         <a class="project-card" href="projects/esp32-flight-controller.html" data-tags="uav embedded pcb">
-          <div class="card-thumb"><img src="assets/img/esp32-flight-controller/pcb-render.png" alt="ESP32 Brushed Quadcopter Flight Controller board" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/esp32-flight-controller/board.webp" alt="ESP32 Brushed Quadcopter Flight Controller board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-blue">UAV</span>
               <span class="badge badge-green">Embedded</span>
+              <span class="badge badge-status">In bring-up</span>
             </div>
             <span class="card-year">2026</span>
           </div>
@@ -157,12 +177,12 @@
 
         <!-- 6S UAV Power Distribution Board -->
         <a class="project-card" href="projects/6s-uav-pdb.html" data-tags="pcb power-electronics uav">
-          <div class="card-thumb"><img src="assets/img/6s-uav-pdb/pcb-render.png" alt="6S UAV Power Distribution Board" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/6s-uav-pdb/board.webp" alt="6S UAV Power Distribution Board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-green">PCB Design</span>
               <span class="badge badge-blue">Power Electronics</span>
+              <span class="badge badge-status">Design stage</span>
             </div>
             <span class="card-year">2026</span>
           </div>
@@ -178,10 +198,9 @@
 
         <!-- INA228 Precision Power Monitor -->
         <a class="project-card" href="projects/ina228-power-monitor.html" data-tags="pcb power-electronics uav">
-          <div class="card-thumb"><img src="assets/img/ina228-power-monitor/pcb-render.png" alt="INA228 Precision Power Monitor board" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/ina228-power-monitor/board.webp" alt="INA228 Precision Power Monitor board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-green">PCB Design</span>
               <span class="badge badge-blue">Power Electronics</span>
             </div>
@@ -199,7 +218,7 @@
 
         <!-- Disaster Managemnet Drone -->
        <a class="project-card" href="projects/disaster-response-uav.html" data-tags="uav embedded">
-          <div class="card-thumb"><img src="assets/img/disaster-response-uav/cover.jpg" alt="Fully Autonomous Heavy-Lift UAV for Disaster Response" loading="lazy" /></div>
+          <div class="card-thumb"><img src="assets/img/disaster-response-uav/cover.webp" alt="Fully Autonomous Heavy-Lift UAV for Disaster Response" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
@@ -219,7 +238,7 @@
         </a>
             <!-- FHSS Radio -->
         <a class="project-card" href="projects/fhss-radio.html" data-tags="embedded uav">
-          <div class="card-thumb"><img src="assets/img/fhss-radio/cover.jpeg" alt="Custom FHSS Radio Link for UAV Swarms" loading="lazy" /></div>
+          <div class="card-thumb"><img src="assets/img/fhss-radio/cover.webp" alt="Custom FHSS Radio Link for UAV Swarms" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-blue">Embedded</span>
@@ -241,9 +260,10 @@
         </a>
             <!-- Container Inspection-->
         <a class="project-card" href="projects/container-inspection.html" data-tags="freelance uav">
-          <div class="card-thumb"><img src="assets/img/container-inspection/cover.jpeg" alt="Autonomous Container Inspection Drone" loading="lazy" /></div>
+          <div class="card-thumb"><img src="assets/img/container-inspection/cover.webp" alt="Autonomous Container Inspection Drone" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
+              <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-blue">UAV</span>
               <span class="badge badge-gray">Freelance</span>
             </div>
@@ -263,7 +283,7 @@
 
         <!-- USB-C PD Trigger Board -->
         <a class="project-card" href="projects/usb-pd-trigger.html" data-tags="pcb power-electronics">
-          <div class="card-thumb"><img src="assets/img/usb-pd-trigger/pcb-render.png" alt="USB-C Power Delivery Trigger Board" loading="lazy" /></div>
+          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-pd-trigger/board.webp" alt="USB-C Power Delivery Trigger Board" loading="lazy" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-green">PCB Design</span>
@@ -283,7 +303,7 @@
 
        <!-- Scout Drone-->
         <a class="project-card" href="projects/disaster-scout-quadcopter.html" data-tags="uav embedded">
-          <div class="card-thumb"><img src="assets/img/disaster-scout-quadcopter/cover.jpeg" alt="Disaster Victim Scouting Quadcopter" loading="lazy" /></div>
+          <div class="card-thumb"><img src="assets/img/disaster-scout-quadcopter/cover.webp" alt="Disaster Victim Scouting Quadcopter" loading="lazy" /></div>
           <div class="card-meta">
              <div class="card-badges">
               <span class="badge badge-green">Embedded</span>

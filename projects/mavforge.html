@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAVForge: tooling for custom MAVLink messages - Arnav Verma</title>
+  <meta name="description" content="Open-source toolkit to design, validate and simulate custom MAVLink messages, generate ArduPilot, PX4, QGroundControl, Mission Planner, MAVSDK and Wireshark integrations, and explain dropped messages." />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/mavforge.html" />
+  <meta property="og:title" content="MAVForge: tooling for custom MAVLink messages - Arnav Verma" />
+  <meta property="og:description" content="Design, validate and simulate custom MAVLink messages, generate the integrations for your drone stack, and find out why messages get dropped." />
+  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/video/mavforge-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MAVForge: tooling for custom MAVLink messages - Arnav Verma" />
+  <meta name="twitter:description" content="Design, validate and simulate custom MAVLink messages, generate the integrations for your drone stack, and find out why messages get dropped." />
+  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/video/mavforge-og.jpg" />
+
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../project.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <nav class="project-nav">
+    <a href="../index.html#open-source" class="back-link">← Back</a>
+  </nav>
+
+  <header class="project-header">
+    <div class="project-badges">
+      <span class="badge badge-purple">Open source</span>
+      <span class="badge badge-blue">UAV</span>
+      <span class="badge badge-green">Software</span>
+    </div>
+    <h1 class="project-title">MAVForge: tooling for custom MAVLink messages</h1>
+    <p class="project-tagline">
+      Design, validate and simulate custom MAVLink messages, generate the integration
+      code for the whole drone stack, and find out why messages get dropped.
+    </p>
+
+    <div class="project-meta">
+      <div class="stat">
+        <span class="stat-num">13</span>
+        <span class="stat-label">Upstream dialects verified</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Integrations generated</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">238</span>
+        <span class="stat-label">Tests, incl. SITL</span>
+      </div>
+      <div class="project-links">
+        <a href="https://arnavv456.github.io/mavforge/studio/" target="_blank" class="btn-primary">Try it ↗</a>
+        <a href="https://github.com/arnavV456/mavforge" target="_blank" class="btn-secondary">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="project-cover">
+    <video src="../assets/video/mavforge-studio.mp4" poster="../assets/video/mavforge-studio-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="MAVForge studio flags a message ID that clashes with an upstream dialect, and one click picks a free one"></video>
+  </div>
+
+  <div class="project-body">
+    <h2>The problem</h2>
+    <p>
+      MAVLink is the protocol ArduPilot and PX4 vehicles use to talk to ground stations,
+      companion computers and SDKs. A custom message has to be defined identically in
+      every one of them. Each message's checksum seed (CRC_EXTRA) is derived from its
+      exact field names and types, so when two copies drift, receivers drop the frames
+      without an error, and teams lose days finding out why.
+    </p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Message and enum designer that runs entirely in the browser (Python under Pyodide; nothing is uploaded)</li>
+      <li>Validation against every upstream dialect, including ID blocks allocated to other vendors</li>
+      <li>Wire-compatibility diff and a GitHub Action that flags breaking changes in pull requests</li>
+      <li>Byte-level packet simulator, identical to pymavlink</li>
+      <li>Generated integrations: ArduPilot Lua kit, Mission Planner plugin, QGroundControl panel, MAVSDK client, PX4 kit and Wireshark dissector</li>
+      <li><code>mavforge inspect</code>: reads a telemetry log or a live link and explains every dropped message</li>
+    </ul>
+
+    <div class="card-tech">
+      <span>Python</span><span>MAVLink</span><span>pymavlink</span><span>ArduPilot SITL</span><span>Pyodide</span><span>C#</span><span>Lua</span><span>Qt/QML</span>
+    </div>
+
+    <h2>Explaining dropped messages</h2>
+    <p>
+      The last step of MAVLink's X.25 checksum can be inverted, so from one intact frame
+      the inspector recovers the CRC_EXTRA the sender used, then searches the dialect's
+      git history for the commit the sender's firmware was built from. Output from a
+      recording of ArduCopter SITL:
+    </p>
+<pre>    43100  MF_HEALTH        13   0.9 Hz  <span class="bad">DROPPED: checksum (definition differs)</span>
+
+  <span class="bad">DROP</span> MF_HEALTH (43100): 13 of 13 frames fail the checksum. The frames are
+       intact: the sender's CRC_EXTRA is 159, yours is 52. It matches your
+       dialect at commit 679dc09b5 ("Add MF_HEALTH"), 2 commits ago.</pre>
+
+    <h2>How it is verified</h2>
+    <ul>
+      <li>CRC_EXTRA and wire layout checked against pymavlink for every upstream message; frames byte-identical</li>
+      <li>ArduPilot kit and the packet inspector run end to end in ArduCopter SITL</li>
+      <li>Mission Planner plugin compiled against Mission Planner's own MAVLink library, which decodes and re-encodes the frames byte for byte</li>
+      <li>Every integration built for all 13 dialects published upstream</li>
+      <li>Property-based and fuzz testing of the encoder, decoder, parser and frame reader</li>
+    </ul>
+    <p>
+      Apache-2.0 licensed. <a href="https://github.com/arnavV456/mavforge" target="_blank">Source on GitHub ↗</a> ·
+      <a href="https://pypi.org/project/mavforge/" target="_blank">PyPI ↗</a> ·
+      <a href="https://arnavv456.github.io/mavforge/tutorials/ardupilot-mission-planner.html" target="_blank">Tutorial: a custom message in ArduPilot and Mission Planner ↗</a>
+    </p>
+  </div>
+
+  <div class="project-pagination">
+    <a href="disaster-response-uav.html" class="pagination-link prev">
+      <span class="pagination-label">← Previous</span>
+      <span class="pagination-title">Fully Autonomous Heavy-Lift UAV for Disaster Response</span>
+    </a>
+    <a href="container-inspection.html" class="pagination-link next">
+      <span class="pagination-label">Next →</span>
+      <span class="pagination-title">Autonomous Container Inspection Drone</span>
+    </a>
+  </div>
+
+  <footer class="footer">
+    <span>© 2026 Arnav Verma</span>
+    <span>Built from scratch</span>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>
