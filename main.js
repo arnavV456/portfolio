@@ -1,7 +1,7 @@
 /* Analytics (GoatCounter: no cookies, no cross-site tracking).
    Off until GOATCOUNTER_CODE is set to your site code, e.g. 'arnavv456'
    for https://arnavv456.goatcounter.com. */
-const GOATCOUNTER_CODE = '';
+const GOATCOUNTER_CODE = 'arnavv456';
 
 function track(path, title) {
   const gc = window.goatcounter;
