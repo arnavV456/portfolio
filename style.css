@@ -15,8 +15,8 @@
   --accent:       #56695a;       /* ← one line to recolor everything */
   --accent-light: #e4e9e2;
 
-  --font-sans:    'Geist', -apple-system, sans-serif;
-  --font-mono:    'Geist Mono', monospace;
+  --font-sans:    'Archivo', -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
 
   --radius-sm:    6px;
   --radius-md:    10px;
