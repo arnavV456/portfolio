@@ -4,6 +4,7 @@
 ================================================================ */
 
 :root {
+  color-scheme: light;   /* light theme only: keeps form controls and scrollbars light too */
   --bg:           #f3f2ee;
   --bg-tinted:    #ebeae4;
   --surface:      #f8f7f4;
@@ -67,77 +68,6 @@
   --board-bg:   #e7e6df;
   --board-glow: #f8f7f4;
   --board-shadow: rgba(35,37,31,0.25);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:           #141513;
-    --bg-tinted:    #1b1c19;
-    --surface:      #191a17;
-    --border:       #2e2f2a;
-    --border-light: #23241f;
-    --text:         #e6e5df;
-    --text-secondary: #a3a49b;
-    --text-muted:   #8b8d85;
-    --accent:       #9fb29f;
-    --accent-light: #1f251f;
-
-    --nav-bg:              rgba(20,21,19,0.85);
-    --grid-line:           rgba(230,229,223,0.04);
-    --hero-pill-border:    #2f382f;
-    --testimonial-border:  #2a312a;
-    --testimonial-border-hover: #9fb29f;
-    --testimonial-bg:      #1a1e1a;
-    --testimonial-stars:   #9fb29f;
-    --testimonial-text:    #c4d0c3;
-    --thumb-hover-bg:      rgba(25,26,23,0.92);
-    --card-hover-border:   #3a3b35;
-    --card-hover-shadow:   rgba(0,0,0,0.35);
-    --contact-hover-shadow: rgba(0,0,0,0.3);
-    --badge-blue-bg:    #1f251f; --badge-blue-text:   #a9bba9;
-    --badge-purple-bg:  #1f251f; --badge-purple-text: #a9bba9;
-    --badge-green-bg:   #24221b; --badge-green-text:  #c2b693;
-    --badge-orange-bg:  #24221b; --badge-orange-text: #c2b693;
-    --badge-gray-bg:    #1b1c19; --badge-gray-text:   #a3a49b;
-    --board-bg:   #121311;
-    --board-glow: #20231f;
-    --board-shadow: rgba(0,0,0,0.6);
-  }
-}
-
-/* Manual override hook for testing/toggling regardless of OS setting */
-:root[data-theme="dark"] {
-  --bg:           #141513;
-  --bg-tinted:    #1b1c19;
-  --surface:      #191a17;
-  --border:       #2e2f2a;
-  --border-light: #23241f;
-  --text:         #e6e5df;
-  --text-secondary: #a3a49b;
-  --text-muted:   #8b8d85;
-  --accent:       #9fb29f;
-  --accent-light: #1f251f;
-
-  --nav-bg:              rgba(20,21,19,0.85);
-  --grid-line:           rgba(230,229,223,0.04);
-  --hero-pill-border:    #2f382f;
-  --testimonial-border:  #2a312a;
-  --testimonial-border-hover: #9fb29f;
-  --testimonial-bg:      #1a1e1a;
-  --testimonial-stars:   #9fb29f;
-  --testimonial-text:    #c4d0c3;
-  --thumb-hover-bg:      rgba(25,26,23,0.92);
-  --card-hover-border:   #3a3b35;
-  --card-hover-shadow:   rgba(0,0,0,0.35);
-  --contact-hover-shadow: rgba(0,0,0,0.3);
-  --badge-blue-bg:    #1f251f; --badge-blue-text:   #a9bba9;
-  --badge-purple-bg:  #1f251f; --badge-purple-text: #a9bba9;
-  --badge-green-bg:   #24221b; --badge-green-text:  #c2b693;
-  --badge-orange-bg:  #24221b; --badge-orange-text: #c2b693;
-  --badge-gray-bg:    #1b1c19; --badge-gray-text:   #a3a49b;
-  --board-bg:   #121311;
-  --board-glow: #20231f;
-  --board-shadow: rgba(0,0,0,0.6);
 }
 
 /* ── RESET ─────────────────────────────────────────────────── */
