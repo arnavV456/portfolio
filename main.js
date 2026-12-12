@@ -121,3 +121,44 @@
     });
   });
 })();
+
+/* Service cards - open details in a dialog; #service-<id> links open one directly */
+(function () {
+  const dialogs = document.querySelectorAll('.service-dialog');
+  if (!dialogs.length || typeof HTMLDialogElement !== 'function') return;
+
+  function open(id) {
+    const d = document.getElementById('service-' + id);
+    if (!d || d.open) return;
+    d.showModal();
+    history.replaceState(null, '', '#service-' + id);
+  }
+
+  document.querySelectorAll('.service-open').forEach(btn => {
+    btn.addEventListener('click', () => open(btn.dataset.service));
+  });
+
+  dialogs.forEach(d => {
+    d.querySelector('.service-close').addEventListener('click', () => d.close());
+    // click on the backdrop closes
+    d.addEventListener('click', e => {
+      if (e.target !== d) return;
+      const r = d.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) d.close();
+    });
+    d.addEventListener('close', () => {
+      if (location.hash === '#' + d.id) history.replaceState(null, '', '#services');
+    });
+  });
+
+  function fromHash() {
+    const m = location.hash.match(/^#service-([\w-]+)$/);
+    if (!m) return;
+    dialogs.forEach(d => { if (d.open && d.id !== 'service-' + m[1]) d.close(); });
+    document.getElementById('services')?.scrollIntoView();
+    open(m[1]);
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();

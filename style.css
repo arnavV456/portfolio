@@ -421,22 +421,123 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   gap: var(--sp-5);
 }
 .service {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: var(--sp-5) var(--sp-5) var(--sp-5);
+  padding: var(--sp-5);
+  transition: border-color 0.15s, transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.service:hover {
+  border-color: var(--card-hover-border);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(35, 37, 31, 0.07);
+}
+.service:focus-within { border-color: var(--accent); }
+.service-tags {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
 }
 .service h3 { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em; }
+.service-open { font: inherit; text-align: left; padding: 0; }
+.service-open::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.service-open:focus-visible { outline: none; }
 .service p { font-size: var(--fs-sm); color: var(--text-secondary); }
-.service .service-price {
+.service-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-3);
   margin-top: auto;
   padding-top: var(--sp-3);
+}
+.service-price {
   font-size: var(--fs-base);
   font-weight: 600;
   color: var(--text);
+}
+.service .service-price { color: var(--text); }
+.service-more {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--accent);
+  transition: transform 0.2s var(--ease);
+}
+.service:hover .service-more { transform: translateX(3px); }
+
+.service-dialog {
+  width: min(720px, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100dvh - 2 * var(--gutter));
+  margin: auto;
+  padding: var(--sp-6);
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(35, 37, 31, 0.18);
+  overflow-y: auto;
+}
+.service-dialog::backdrop { background: rgba(35, 37, 31, 0.45); }
+.service-dialog[open] { animation: service-in 0.25s var(--ease); }
+@keyframes service-in { from { opacity: 0; transform: translateY(8px); } }
+.service-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--sp-4); }
+.service-dialog h3 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.01em; margin-top: var(--sp-1); }
+.service-close {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+.service-close:hover { border-color: var(--text-muted); color: var(--text); }
+.service-dialog-lead { margin-top: var(--sp-4); color: var(--text-secondary); }
+.service-dialog-cols {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: var(--sp-6);
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--border);
+}
+.service-dialog h4 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-3);
+}
+.service-dialog ul { display: grid; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--text-secondary); }
+.service-dialog li { position: relative; padding-left: 1.1rem; }
+.service-dialog li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+.service-note { margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--text-secondary); }
+.service-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.service-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+  margin-top: var(--sp-6);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 640px) {
+  .service-dialog { padding: var(--sp-5); }
+  .service-dialog-cols { grid-template-columns: 1fr; gap: var(--sp-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service, .service-more, .service-dialog[open] { transition: none; animation: none; }
+  .service:hover { transform: none; }
 }
 .process {
   display: flex;

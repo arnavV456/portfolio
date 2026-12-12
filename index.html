@@ -151,26 +151,180 @@
 
       <div class="services-grid">
         <article class="service">
-          <h3>MAVLink integration</h3>
+          <p class="service-tags">ArduPilot · PX4 · MAVSDK · QGC · Mission Planner</p>
+          <h3><button type="button" class="service-open" data-service="mavlink" aria-haspopup="dialog">MAVLink integration</button></h3>
           <p>Custom messages working end to end across autopilot, ground station and companion computer, and diagnosis of dropped messages.</p>
-          <p class="service-price">From $250</p>
+          <div class="service-foot">
+            <p class="service-price">From $250</p>
+            <span class="service-more" aria-hidden="true">Details &rarr;</span>
+          </div>
         </article>
         <article class="service">
-          <h3>UAV integration sprint</h3>
-          <p>2–5 days on Pixhawk, companion computer, MAVSDK or ROS 2, telemetry and SITL.</p>
-          <p class="service-price">From $750</p>
+          <p class="service-tags">Multirotor · Propulsion · Power · BOM</p>
+          <h3><button type="button" class="service-open" data-service="drone-sizing" aria-haspopup="dialog">Drone sizing and BOM</button></h3>
+          <p>Airframe, propulsion and power chosen from your requirements, with a parts list you can order from.</p>
+          <div class="service-foot">
+            <p class="service-price">Quoted per project</p>
+            <span class="service-more" aria-hidden="true">Details &rarr;</span>
+          </div>
         </article>
         <article class="service">
-          <h3>Hardware design review</h3>
+          <p class="service-tags">KiCad · Power · Sensors · RF · ESP32 · STM32</p>
+          <h3><button type="button" class="service-open" data-service="pcb-design" aria-haspopup="dialog">PCB design</button></h3>
+          <p>KiCad boards for power, sensors and RF, delivered ready to manufacture, with bring-up firmware if you need it.</p>
+          <div class="service-foot">
+            <p class="service-price">Quoted per project</p>
+            <span class="service-more" aria-hidden="true">Details &rarr;</span>
+          </div>
+        </article>
+        <article class="service">
+          <p class="service-tags">Schematic · Layout · DFM</p>
+          <h3><button type="button" class="service-open" data-service="pcb-review" aria-haspopup="dialog">PCB review</button></h3>
           <p>Schematic and PCB review covering power, grounding, interfaces, RF and manufacturability, delivered as a written report.</p>
-          <p class="service-price">From $300</p>
-        </article>
-        <article class="service">
-          <h3>PCB and firmware design</h3>
-          <p>KiCad boards (power, sensor, RF) and embedded firmware, delivered manufacturing-ready.</p>
-          <p class="service-price">Quoted per project</p>
+          <div class="service-foot">
+            <p class="service-price">From $300</p>
+            <span class="service-more" aria-hidden="true">Details &rarr;</span>
+          </div>
         </article>
       </div>
+
+      <dialog class="service-dialog" id="service-mavlink" aria-labelledby="service-mavlink-title">
+        <div class="service-dialog-head">
+          <div>
+            <p class="service-tags">ArduPilot · PX4 · MAVSDK · QGC · Mission Planner</p>
+            <h3 id="service-mavlink-title">MAVLink integration</h3>
+          </div>
+          <button type="button" class="service-close" aria-label="Close">&times;</button>
+        </div>
+        <p class="service-dialog-lead">Custom messages working end to end across autopilot, ground station and companion computer, and diagnosis of dropped messages.</p>
+        <div class="service-dialog-cols">
+          <div>
+            <h4>What you get</h4>
+            <ul>
+              <li>Message definitions designed or reviewed: ids, types and units, checked against every upstream dialect.</li>
+              <li>Firmware side: an ArduPilot Lua script or C++ change, or a PX4 uORB topic, stream and receiver.</li>
+              <li>Ground and companion side: a Mission Planner plugin, a QGroundControl panel, or MAVSDK / pymavlink code.</li>
+              <li>Tested in SITL, with notes on how to add the next message yourself.</li>
+              <li>Or a diagnosis of messages that are dropped or garbled: checksum (CRC_EXTRA) mismatches, missing includes, routing and stream rates.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I need from you</h4>
+            <ul>
+              <li>Your dialect XML, or a description of the data you need to send.</li>
+              <li>Autopilot, ground station and SDK, with versions.</li>
+              <li>For dropped messages: a telemetry log (.tlog) or access to the link.</li>
+            </ul>
+          </div>
+        </div>
+          <p class="service-note">Built with <a href="https://github.com/arnavV456/mavforge">MAVForge</a>, my open-source MAVLink toolkit.</p>
+        <div class="service-dialog-foot">
+          <p class="service-price">From $250</p>
+          <a href="mailto:arnav04verma@gmail.com?subject=Quote%20request%3A%20MAVLink%20integration" class="btn-primary">Request a quote</a>
+        </div>
+      </dialog>
+      <dialog class="service-dialog" id="service-drone-sizing" aria-labelledby="service-drone-sizing-title">
+        <div class="service-dialog-head">
+          <div>
+            <p class="service-tags">Multirotor · Propulsion · Power · BOM</p>
+            <h3 id="service-drone-sizing-title">Drone sizing and BOM</h3>
+          </div>
+          <button type="button" class="service-close" aria-label="Close">&times;</button>
+        </div>
+        <p class="service-dialog-lead">Airframe, propulsion and power chosen from your requirements, with a parts list you can order from.</p>
+        <div class="service-dialog-cols">
+          <div>
+            <h4>What you get</h4>
+            <ul>
+              <li>Your requirements turned into a weight and power budget.</li>
+              <li>Motor, propeller, ESC and battery selection, with thrust-to-weight, hover current and flight-time estimates, and the assumptions behind them.</li>
+              <li>Flight controller, GNSS, telemetry radio and companion computer chosen for the mission.</li>
+              <li>A BOM spreadsheet: part, quantity, unit cost, supplier links, and alternatives for hard-to-get parts.</li>
+              <li>Notes on wiring, power distribution and first setup in ArduPilot or PX4.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I need from you</h4>
+            <ul>
+              <li>Payload mass and size, target flight time, and maximum frame size.</li>
+              <li>Where it flies (indoor, outdoor, wind, temperature) and what it has to do.</li>
+              <li>Budget, and where you will buy parts.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-dialog-foot">
+          <p class="service-price">Quoted per project</p>
+          <a href="mailto:arnav04verma@gmail.com?subject=Quote%20request%3A%20Drone%20sizing%20and%20BOM" class="btn-primary">Request a quote</a>
+        </div>
+      </dialog>
+      <dialog class="service-dialog" id="service-pcb-design" aria-labelledby="service-pcb-design-title">
+        <div class="service-dialog-head">
+          <div>
+            <p class="service-tags">KiCad · Power · Sensors · RF · ESP32 · STM32</p>
+            <h3 id="service-pcb-design-title">PCB design</h3>
+          </div>
+          <button type="button" class="service-close" aria-label="Close">&times;</button>
+        </div>
+        <p class="service-dialog-lead">KiCad boards for power, sensors and RF, delivered ready to manufacture, with bring-up firmware if you need it.</p>
+        <div class="service-dialog-cols">
+          <div>
+            <h4>What you get</h4>
+            <ul>
+              <li>Schematic and layout in KiCad: power stages, sensor and interface boards, and flight-controller peripherals.</li>
+              <li>Design decisions written down: part choices, current ratings, connectors and pinouts.</li>
+              <li>Manufacturing files: Gerbers, drill files, BOM and pick-and-place for fabrication and assembly.</li>
+              <li>Optional bring-up and test firmware on ESP32 or STM32 (FreeRTOS).</li>
+              <li>The complete KiCad project, which is yours to keep and change.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I need from you</h4>
+            <ul>
+              <li>What the board must do: a block diagram or list of requirements.</li>
+              <li>Size, mounting and connector constraints.</li>
+              <li>Quantity and your preferred fab or assembly house.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="service-dialog-foot">
+          <p class="service-price">Quoted per project</p>
+          <a href="mailto:arnav04verma@gmail.com?subject=Quote%20request%3A%20PCB%20design" class="btn-primary">Request a quote</a>
+        </div>
+      </dialog>
+      <dialog class="service-dialog" id="service-pcb-review" aria-labelledby="service-pcb-review-title">
+        <div class="service-dialog-head">
+          <div>
+            <p class="service-tags">Schematic · Layout · DFM</p>
+            <h3 id="service-pcb-review-title">PCB review</h3>
+          </div>
+          <button type="button" class="service-close" aria-label="Close">&times;</button>
+        </div>
+        <p class="service-dialog-lead">Schematic and PCB review covering power, grounding, interfaces, RF and manufacturability, delivered as a written report.</p>
+        <div class="service-dialog-cols">
+          <div>
+            <h4>What you get</h4>
+            <ul>
+              <li>Schematic check: power tree and ratings, decoupling, protection, pin assignments, pull-ups and connector pinouts.</li>
+              <li>Layout check: current paths and copper widths, grounding and return paths, RF and fast signals, and heat.</li>
+              <li>Manufacturability: footprints, clearances, assembly and test access.</li>
+              <li>A written report listing each issue with its location, severity and a suggested fix.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I need from you</h4>
+            <ul>
+              <li>Schematic and layout files (KiCad preferred; otherwise schematic PDF and Gerbers).</li>
+              <li>What the board does, and the parts of it you are most worried about.</li>
+              <li>Your fab or assembly house, if already chosen.</li>
+            </ul>
+          </div>
+        </div>
+          <p class="service-note">Best done before you order boards: fixes are cheapest at this stage.</p>
+        <div class="service-dialog-foot">
+          <p class="service-price">From $300</p>
+          <a href="mailto:arnav04verma@gmail.com?subject=Quote%20request%3A%20PCB%20review" class="btn-primary">Request a quote</a>
+        </div>
+      </dialog>
 
       <ol class="process">
         <li><span>1</span>Scope</li>
