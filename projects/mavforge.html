@@ -109,6 +109,7 @@
     <ul>
       <li>CRC_EXTRA and wire layout checked against pymavlink for every upstream message; frames byte-identical</li>
       <li>ArduPilot kit and the packet inspector run end to end in ArduCopter SITL</li>
+      <li>PX4 kit applied to PX4 v1.17, built and run in PX4 SITL in CI: both custom messages travel to uORB and back out field by field</li>
       <li>Mission Planner plugin compiled against Mission Planner's own MAVLink library, which decodes and re-encodes the frames byte for byte</li>
       <li>Every integration built for all 13 dialects published upstream</li>
       <li>Property-based and fuzz testing of the encoder, decoder, parser and frame reader</li>
