@@ -1,3 +1,37 @@
+/* Analytics (GoatCounter: no cookies, no cross-site tracking).
+   Off until GOATCOUNTER_CODE is set to your site code, e.g. 'arnavv456'
+   for https://arnavv456.goatcounter.com. */
+const GOATCOUNTER_CODE = '';
+
+function track(path, title) {
+  const gc = window.goatcounter;
+  if (gc && gc.count) gc.count({ path: path, title: title || path, event: true });
+}
+
+(function () {
+  if (!GOATCOUNTER_CODE || location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = 'https://' + GOATCOUNTER_CODE + '.goatcounter.com/count';
+  document.head.appendChild(s);
+
+  // which contact routes get used
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href.startsWith('mailto:')) {
+      const subject = decodeURIComponent((href.split('subject=')[1] || 'email').split('&')[0]);
+      track('contact/' + subject.replace(/^Quote request:?\s*/i, 'quote ').trim().toLowerCase().replace(/\s+/g, '-'), subject);
+    } else if (/upwork\.com|linkedin\.com|github\.com/.test(href)) {
+      track('outbound/' + new URL(href, location.href).hostname.replace(/^www\./, ''), href);
+    } else if (/resume\.pdf$/.test(href)) {
+      track('resume', 'Resume download');
+    }
+  });
+})();
+
 /* Mobile nav toggle */
 (function () {
   const toggle = document.querySelector('.nav-toggle');
@@ -132,6 +166,7 @@
     if (!d || d.open) return;
     d.showModal();
     history.replaceState(null, '', '#service-' + id);
+    track('service/' + id, 'Service details: ' + id);
   }
 
   document.querySelectorAll('.service-open').forEach(btn => {
