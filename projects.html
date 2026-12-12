@@ -28,13 +28,13 @@
   <nav class="nav">
     <a href="index.html" class="nav-logo">ARNAV VERMA</a>
     <ul class="nav-links">
+      <li><a href="index.html#work">Work</a></li>
+      <li><a href="index.html#services">Services</a></li>
       <li><a href="index.html#about">About</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="index.html#skills">Skills</a></li>
       <li><a href="index.html#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <a href="resume.pdf" class="nav-resume" target="_blank">Resume ↗</a>
+      <a href="resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume ↗</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -42,17 +42,18 @@
   </nav>
 
   <!-- PAGE HEADER -->
-  <header class="page-header" style="max-width: var(--container); margin: 0 auto; padding: 7rem clamp(1.25rem, 5vw, 2.5rem) 1rem;">
-    <a href="index.html" class="back-link" style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.875rem; color: var(--text-secondary); text-decoration:none;">← Back to home</a>
-    <p class="eyebrow" style="margin-top: 1.5rem;">Work</p>
+  <main>
+  <header class="page-header">
+    <a href="index.html" class="back-link">← Back to home</a>
+    <p class="eyebrow">Work</p>
     <h1 class="section-heading">All projects</h1>
-    <p class="page-sub" style="color: var(--text-secondary); max-width: 560px; font-size: 1rem; line-height: 1.7;">
-      Avionics, embedded systems, RF, and autonomy work across research, coursework, and freelance engagements.
+    <p class="page-sub">
+      Embedded hardware, UAV, RF and autonomy projects: client work, research and personal builds.
     </p>
   </header>
   
   <!-- WORK -->
-  <section class="section" style="padding-top: 0;">
+  <section class="section section--flush">
     <div class="container">
       <div class="work-header">
         <div class="filter-bar">
@@ -61,7 +62,7 @@
           <button class="filter-btn" data-filter="embedded">Embedded</button>
            <button class="filter-btn" data-filter="pcb">PCB Design</button>
           <button class="filter-btn" data-filter="research">Research</button>
-          <button class="filter-btn" data-filter="freelance">Freelance</button>
+          <button class="filter-btn" data-filter="freelance">Client work</button>
           <button class="filter-btn" data-filter="opensource">Open source</button>
         </div>
       </div>
@@ -95,7 +96,7 @@
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
-              <span class="badge badge-gray">Freelance</span>
+              <span class="badge badge-client">Client work</span>
               <span class="badge badge-green">PCB Design</span>
             </div>
             <span class="card-year">2026</span>
@@ -265,7 +266,7 @@
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
               <span class="badge badge-blue">UAV</span>
-              <span class="badge badge-gray">Freelance</span>
+              <span class="badge badge-client">Client work</span>
             </div>
             <span class="card-year">2026</span>
           </div>
@@ -326,6 +327,8 @@
   </section>
 
   
+
+  </main>
 
   <footer class="footer">
     <span>© 2026 Arnav Verma </span>

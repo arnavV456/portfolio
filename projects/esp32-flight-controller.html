@@ -26,13 +26,14 @@
 <body>
 
   <nav class="project-nav">
-    <a href="../index.html#work" class="back-link">← Back to work</a>
+    <a href="../projects.html" class="back-link">← All projects</a>
   </nav>
 
   <header class="project-header">
     <div class="project-badges">
       <span class="badge badge-blue">UAV</span>
       <span class="badge badge-green">Embedded</span>
+      <span class="badge badge-status">In bring-up</span>
     </div>
     <h1 class="project-title">ESP32 Brushed Quadcopter Flight Controller</h1>
     <p class="project-tagline">
@@ -81,7 +82,7 @@
       flight firmware integration.
     </p>
 
-    <h2>Key Features</h2>
+    <h2>Key features</h2>
     <ul>
       <li>ESP32-WROOM-32 as the flight controller core</li>
       <li>MPU6500 6-axis IMU for attitude sensing</li>
@@ -91,7 +92,7 @@
       <li>Reset and boot/user tactile buttons</li>
     </ul>
 
-    <h2>Design Process</h2>
+    <h2>Design process</h2>
     <ul>
       <li>Validated the core architecture - ESP32 firmware, IMU communication, and PWM motor control - on a breadboard/perfboard proof-of-concept before committing to a custom PCB</li>
       <li>Laid out a compact two-layer PCB in KiCad, integrating the IMU, motor drivers, power regulation, and USB-C interface onto a single board</li>
@@ -101,7 +102,7 @@
       <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span><span>Brushed Motor Control</span>
     </div>
 
-    <h2>Testing &amp; Validation</h2>
+    <h2>Testing and validation</h2>
     <p>
       Firmware-commanded PWM parameters aren't guaranteed to match what
       actually appears on the wire - clock divider quantization, LEDC

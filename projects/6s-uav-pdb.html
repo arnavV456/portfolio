@@ -26,13 +26,14 @@
 <body>
 
   <nav class="project-nav">
-    <a href="../index.html#work" class="back-link">← Back to work</a>
+    <a href="../projects.html" class="back-link">← All projects</a>
   </nav>
 
   <header class="project-header">
     <div class="project-badges">
       <span class="badge badge-green">PCB Design</span>
       <span class="badge badge-blue">Power Electronics</span>
+      <span class="badge badge-status">Design stage</span>
     </div>
     <h1 class="project-title">6S UAV Power Distribution Board</h1>
     <p class="project-tagline">
@@ -78,7 +79,7 @@
       servos, and a raw, high-current stage feeding the ESCs directly.
     </p>
 
-    <h2>Input Protection</h2>
+    <h2>Input protection</h2>
     <h3>Reverse-Polarity Protection</h3>
     <ul>
       <li>ROHM RD3L01BATTL1 P-channel MOSFET (60V, 10A, 65mΩ RDS(on)), high-side switching topology</li>
@@ -96,7 +97,7 @@
       <li>SMBJ26A unidirectional TVS diode (26V standoff, 42.1V clamp), clamping voltage spikes from ESC back-EMF before they reach the regulated rails</li>
     </ul>
 
-    <h2>Regulated Power Rails</h2>
+    <h2>Regulated power rails</h2>
     <p>
       Two independently regulated 5A rails, each built around a TPS5450DDA
       (36V, 5A, non-synchronous buck, PowerPAD SOIC-8):
@@ -113,7 +114,7 @@
       <li>Both rails draw from the protected bus downstream of the reverse-polarity/fuse/TVS stage - never directly off raw battery voltage</li>
     </ul>
 
-    <h2>ESC / Motor Power Distribution</h2>
+    <h2>ESC and motor power distribution</h2>
     <ul>
       <li>Raw, unregulated battery bus feeding four ESC connectors - deliberately unprotected on this branch, matching common industry practice</li>
       <li>Sized for 80A combined trunk current, 20A per motor branch</li>
