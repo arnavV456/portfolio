@@ -751,3 +751,20 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   }
 }
 .section--flush { padding-top: 0; }
+
+/* ── WRITING ─────────────────────────────────────────────── */
+.writing-list { list-style: none; padding: 0; margin: var(--sp-6) 0 0; display: grid; gap: var(--sp-3); }
+.writing-item a {
+  display: block;
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s;
+}
+.writing-item a:hover { border-color: var(--text-muted); }
+.writing-item h3 { font-size: var(--fs-md); font-weight: 600; color: var(--text); margin: var(--sp-1) 0; }
+.writing-item h3 span { color: var(--text-muted); font-weight: 400; }
+.writing-item p { font-size: var(--fs-sm); color: var(--text-secondary); margin: 0; }
+.writing-item .writing-tags { font-size: 0.75rem; letter-spacing: 0.04em; color: var(--text-muted); }
+.writing-more { margin-top: var(--sp-5); }
