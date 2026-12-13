@@ -521,6 +521,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .service-dialog li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
 .service-note { margin-top: var(--sp-5); font-size: var(--fs-sm); color: var(--text-secondary); }
 .service-note a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.service-dialog-actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
 .service-dialog-foot {
   display: flex;
   align-items: center;
@@ -560,6 +561,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--text-muted);
 }
 .process li:not(:last-child)::after { content: '→'; margin-left: var(--sp-4); color: var(--text-muted); }
+.services-packages { margin-top: 0; margin-bottom: var(--sp-6); }
 .services-foot {
   display: flex;
   align-items: center;
