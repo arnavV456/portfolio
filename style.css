@@ -768,3 +768,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .writing-item p { font-size: var(--fs-sm); color: var(--text-secondary); margin: 0; }
 .writing-item .writing-tags { font-size: 0.75rem; letter-spacing: 0.04em; color: var(--text-muted); }
 .writing-more { margin-top: var(--sp-5); }
+.oss-body p.oss-upstream { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--border, rgba(127,127,127,.25)); font-size: var(--fs-sm); color: var(--text-secondary); }
+.oss-upstream strong { color: var(--text-primary, inherit); }
+.oss-upstream .btn-link { margin-left: var(--sp-2); }
