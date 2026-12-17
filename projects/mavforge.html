@@ -54,7 +54,7 @@
       </div>
       <div class="stat-divider"></div>
       <div class="stat">
-        <span class="stat-num">249</span>
+        <span class="stat-num">469</span>
         <span class="stat-label">Tests, incl. SITL</span>
       </div>
       <div class="project-links">
@@ -86,7 +86,9 @@
       <li>Wire-compatibility diff and a GitHub Action that flags breaking changes in pull requests</li>
       <li>Byte-level packet simulator, identical to pymavlink</li>
       <li>Generated integrations: ArduPilot Lua kit, Mission Planner plugin, QGroundControl panel, MAVSDK client, PX4 kit and Wireshark dissector</li>
-      <li><code>mavforge inspect</code>: reads a telemetry log or a live link and explains every dropped message</li>
+      <li><code>mavforge inspect</code>: reads a telemetry log or a live link and explains every dropped message; the studio does the same for a <code>.tlog</code> in the browser</li>
+      <li><code>mavforge doctor</code>: when there is no heartbeat, checks a companion computer's or radio's link step by step (serial setup, port permissions, baud rate, link direction) and gives the fix for each problem; <code>doctor --can</code> (prototype) lists the nodes on a DroneCAN bus and their health</li>
+      <li>MAVLink 2 signing (keys, SETUP_SIGNING, verifying every signed frame in a log), a MAV_CMD designer and a link-budget planner</li>
     </ul>
 
     <div class="card-tech">
@@ -109,16 +111,18 @@
     <h2>How it is verified</h2>
     <ul>
       <li>CRC_EXTRA and wire layout checked against pymavlink for every upstream message; frames byte-identical</li>
-      <li>ArduPilot kit and the packet inspector run end to end in ArduCopter SITL</li>
+      <li>ArduPilot kit, the packet inspector and signing run end to end in ArduCopter SITL</li>
+      <li>DroneCAN reader checked against libcanard's frames and an AP_Periph battery monitor in SITL</li>
       <li>PX4 kit applied to PX4 v1.17, built and run in PX4 SITL in CI: both custom messages travel to uORB and back out field by field</li>
       <li>Mission Planner plugin compiled against Mission Planner's own MAVLink library, which decodes and re-encodes the frames byte for byte</li>
       <li>Every integration built for all 13 dialects published upstream</li>
       <li>Property-based and fuzz testing of the encoder, decoder, parser and frame reader</li>
+      <li>CI runs the tests on Linux, Windows and macOS</li>
     </ul>
     <p>
       Apache-2.0 licensed. <a href="https://github.com/arnavV456/mavforge" target="_blank">Source on GitHub ↗</a> ·
       <a href="https://pypi.org/project/mavforge/" target="_blank">PyPI ↗</a>
-      (latest: <a href="https://github.com/arnavV456/mavforge/releases/tag/v0.3.0" target="_blank">v0.3.0 ↗</a>) ·
+      (latest: <a href="https://github.com/arnavV456/mavforge/releases/tag/v0.6.0" target="_blank">v0.6.0 ↗</a>) ·
       <a href="https://arnavv456.github.io/mavforge/tutorials/ardupilot-mission-planner.html" target="_blank">Tutorial: a custom message in ArduPilot and Mission Planner ↗</a>
     </p>
   </div>
