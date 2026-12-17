@@ -804,3 +804,12 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   transition: color 0.15s, text-decoration-color 0.15s;
 }
 .service-proof:hover { color: var(--text); text-decoration-color: currentColor; }
+
+/* Commissioned writing */
+.writing-offer { margin-top: var(--sp-6, 48px); padding: var(--sp-5, 32px); border: 1px solid var(--border, rgba(127,127,127,.25)); border-radius: 12px; max-width: 760px; }
+.writing-offer h3 { margin: 0 0 var(--sp-3, 12px); }
+.writing-offer p, .writing-offer li { color: var(--text-secondary); }
+.writing-offer ul { margin: var(--sp-3, 12px) 0; padding-left: 1.2em; list-style: disc; }
+.writing-offer li { margin: 4px 0; }
+.writing-offer a:not(.btn-primary) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.writing-offer .btn-primary { margin-top: var(--sp-4, 16px); }
