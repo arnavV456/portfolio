@@ -303,12 +303,30 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   margin-bottom: var(--sp-6);
 }
 .hero-actions { display: flex; align-items: center; gap: var(--sp-5); flex-wrap: wrap; }
-.hero-model model-viewer {
-  width: 100%;
+/* The board shows as a still image first; the 3D viewer loads after the page
+   and fades in over it. Fixed height, so nothing moves when it swaps. */
+.hero-model {
+  position: relative;
   height: clamp(280px, 32vw, 420px);
+}
+.hero-model-still {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* a frame captured from the 3D model, so the swap is seamless */
+  transition: opacity 0.5s var(--ease);
+}
+.hero-model model-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   --poster-color: transparent;
   background-color: transparent;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
 }
+.hero-model.is-3d model-viewer { opacity: 1; }
+.hero-model.is-3d .hero-model-still { opacity: 0; }
 /* model-viewer's default loading bar */
 .hero-model model-viewer::part(default-progress-bar) { display: none; }
 
@@ -719,7 +737,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @media (max-width: 900px) {
   .hero { min-height: 0; padding-top: 6.5rem; }
   .hero-grid { grid-template-columns: 1fr; gap: var(--sp-5); }
-  .hero-model model-viewer { height: min(56vw, 260px); }
+  .hero-model { height: min(56vw, 260px); }
   .oss-grid, .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: var(--sp-6); }
 }
 @media (max-width: 768px) {
@@ -771,3 +789,18 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .oss-body p.oss-upstream { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--border, rgba(127,127,127,.25)); font-size: var(--fs-sm); color: var(--text-secondary); }
 .oss-upstream strong { color: var(--text-primary, inherit); }
 .oss-upstream .btn-link { margin-left: var(--sp-2); }
+
+/* Each service links to a project that shows that kind of work.
+   It sits above the card's full-size click area, so it opens the project, not the details. */
+.service-proof {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 4px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.service-proof:hover { color: var(--text); text-decoration-color: currentColor; }

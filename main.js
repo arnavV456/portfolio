@@ -197,3 +197,51 @@ function track(path, title) {
   window.addEventListener('hashchange', fromHash);
   fromHash();
 })();
+
+/* Hero board: a still image shows first. The 3D viewer (about 1.3 MB with the
+   model) loads once the page has finished loading and the browser is idle, or
+   straight away if someone taps the board. With Data Saver or reduced motion
+   turned on, it waits for a tap. */
+(function () {
+  const box = document.querySelector('.hero-model[data-model-src]');
+  if (!box) return;
+  let started = false;
+
+  function start() {
+    if (started) return;
+    started = true;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = new URL(box.dataset.viewerSrc, document.baseURI).href;
+    document.head.appendChild(script);
+
+    const mv = document.createElement('model-viewer');
+    const attrs = {
+      src: box.dataset.modelSrc,
+      alt: box.querySelector('img')?.alt || '',
+      'camera-controls': '', 'disable-pan': '',
+      'shadow-intensity': '0.9', 'shadow-softness': '0.8', exposure: '1.1',
+      'camera-orbit': '35deg 58deg auto', 'field-of-view': '30deg',
+      'min-camera-orbit': 'auto 20deg auto', 'max-camera-orbit': 'auto 85deg auto',
+      'interaction-prompt': 'none',
+    };
+    if (!reduceMotion) Object.assign(attrs, { 'auto-rotate': '', 'auto-rotate-delay': '0', 'rotation-per-second': '16deg' });
+    for (const [k, v] of Object.entries(attrs)) mv.setAttribute(k, v);
+    // Swap only once the model has rendered; if anything fails, the still image stays.
+    mv.addEventListener('load', () => box.classList.add('is-3d'), { once: true });
+    box.appendChild(mv);
+  }
+
+  box.addEventListener('pointerdown', start, { once: true });
+
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (saveData || reduceMotion) return;
+
+  const whenIdle = window.requestIdleCallback || (cb => setTimeout(cb, 1200));
+  const afterLoad = () => whenIdle(start, { timeout: 3000 });
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
+})();

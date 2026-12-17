@@ -20,11 +20,10 @@
   <meta name="twitter:description" content="Embedded systems and UAV engineer: PCB design and review, power electronics, firmware, drone sizing and MAVLink integration. Author of MAVForge, open-source tooling for custom MAVLink messages." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
 
-  <link rel="stylesheet" href="style.css?v=20261212d" />
+  <link rel="stylesheet" href="style.css?v=20261217a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script type="module" src="assets/vendor/model-viewer.min.js"></script>
   <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -140,24 +139,8 @@
         </div>
       </div>
 
-      <div class="hero-model">
-        <model-viewer
-          src="assets/models/usb-radio-interface/board.glb"
-          alt="Interactive 3D render of the Isolated USB Radio-to-PC Interface PCB, designed by Arnav Verma"
-          camera-controls
-          disable-pan
-          auto-rotate
-          auto-rotate-delay="0"
-          rotation-per-second="16deg"
-          shadow-intensity="0.9"
-          shadow-softness="0.8"
-          exposure="1.1"
-          camera-orbit="35deg 58deg auto"
-          field-of-view="30deg"
-          min-camera-orbit="auto 20deg auto"
-          max-camera-orbit="auto 85deg auto"
-          interaction-prompt="none"
-        ></model-viewer>
+      <div class="hero-model" data-model-src="assets/models/usb-radio-interface/board.glb" data-viewer-src="assets/vendor/model-viewer.min.js">
+        <img class="hero-model-still" src="assets/img/usb-radio-interface/hero-still.webp" alt="Isolated USB Radio-to-PC Interface PCB, designed by Arnav Verma" width="964" height="840" fetchpriority="high" />
       </div>
     </div>
   </header>
@@ -235,6 +218,7 @@
           <p class="service-tags">ArduPilot · PX4 · MAVSDK · QGC · Mission Planner</p>
           <h3><button type="button" class="service-open" data-service="mavlink" aria-haspopup="dialog">MAVLink integration</button></h3>
           <p>Custom messages working end to end across autopilot, ground station and companion computer, and diagnosis of dropped messages.</p>
+          <a class="service-proof" href="projects/mavforge.html">Example: MAVForge →</a>
           <div class="service-foot">
             <p class="service-price">From $60</p>
             <span class="service-more" aria-hidden="true">Details &rarr;</span>
@@ -244,6 +228,7 @@
           <p class="service-tags">Multirotor · Propulsion · Power · BOM</p>
           <h3><button type="button" class="service-open" data-service="drone-sizing" aria-haspopup="dialog">Drone sizing and BOM</button></h3>
           <p>Airframe, propulsion and power chosen from your requirements, with a parts list you can order from.</p>
+          <a class="service-proof" href="projects/disaster-response-uav.html">Example: heavy-lift UAV →</a>
           <div class="service-foot">
             <p class="service-price">Quoted per project</p>
             <span class="service-more" aria-hidden="true">Details &rarr;</span>
@@ -253,6 +238,7 @@
           <p class="service-tags">KiCad · Power · Sensors · RF · ESP32 · STM32</p>
           <h3><button type="button" class="service-open" data-service="pcb-design" aria-haspopup="dialog">PCB design</button></h3>
           <p>KiCad boards for power, sensors and RF, delivered ready to manufacture, with bring-up firmware if you need it.</p>
+          <a class="service-proof" href="projects/usb-radio-interface.html">Example: USB radio interface, client work →</a>
           <div class="service-foot">
             <p class="service-price">Quoted per project</p>
             <span class="service-more" aria-hidden="true">Details &rarr;</span>
@@ -262,6 +248,7 @@
           <p class="service-tags">Schematic · Layout · DFM</p>
           <h3><button type="button" class="service-open" data-service="pcb-review" aria-haspopup="dialog">PCB review</button></h3>
           <p>Schematic and PCB review covering power, grounding, interfaces, RF and manufacturability, delivered as a written report.</p>
+          <a class="service-proof" href="projects/ina228-power-monitor.html">Example: INA228 power monitor →</a>
           <div class="service-foot">
             <p class="service-price">From $40</p>
             <span class="service-more" aria-hidden="true">Details &rarr;</span>
@@ -577,6 +564,6 @@
     <span>Built from scratch</span>
   </footer>
 
-  <script src="main.js?v=20261212d"></script>
+  <script src="main.js?v=20261217a"></script>
 </body>
 </html>
