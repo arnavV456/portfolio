@@ -66,18 +66,59 @@ function track(path, title) {
   });
 })();
 
-/* Lightbox for project gallery images (only runs on project pages) */
+/* Lightbox for project gallery images (only runs on project pages).
+   Works with mouse, touch and keyboard: Tab to an image, Enter or Space to
+   enlarge it, Escape (or the close button, or a click) to close it. Focus
+   returns to the image you opened. */
 (function () {
   const lb = document.querySelector('.lightbox');
   if (!lb) return;
   const lbImg = lb.querySelector('img');
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.setAttribute('aria-label', 'Enlarged image');
+
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'lightbox-close';
+  close.setAttribute('aria-label', 'Close image');
+  close.textContent = '×';
+  lb.prepend(close);
+
+  let opener = null;
+
+  function open(img) {
+    opener = img;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    close.focus();
+  }
+  function shut() {
+    if (!lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (opener) opener.focus();
+  }
+
   document.querySelectorAll('.project-gallery img, .project-cover img').forEach(img => {
-    img.addEventListener('click', () => {
-      lbImg.src = img.src;
-      lb.classList.add('open');
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Enlarge image' + (img.alt ? ': ' + img.alt : ''));
+    img.addEventListener('click', () => open(img));
+    img.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
     });
   });
-  lb.addEventListener('click', () => lb.classList.remove('open'));
+
+  lb.addEventListener('click', shut);
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') shut();
+    // The close button is the only control inside, so keep focus on it.
+    if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
+  });
 })();
 
 /* Project cover - lazy-load interactive 3D view on demand */

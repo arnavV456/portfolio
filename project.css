@@ -354,3 +354,23 @@
   .project-links { margin-left: 0; padding: var(--sp-3) var(--sp-4); width: 100%; border-top: 1px solid var(--border); }
   .project-meta .stat-divider { display: none; }
 }
+
+/* Lightbox close button and keyboard focus on enlargeable images */
+.lightbox-close {
+  position: absolute;
+  top: var(--sp-4);
+  right: var(--sp-4);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.22); }
+.lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.project-gallery img[role="button"],
+.project-cover img[role="button"] { cursor: zoom-in; }
+.project-gallery img:focus-visible,
+.project-cover img:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
