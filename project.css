@@ -266,6 +266,30 @@
   margin-bottom: 1.5rem;
 }
 
+/* Build photos: wider than the text column, one short caption each */
+.build {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
+}
+.build h2 {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 2.5rem 0 1rem;
+}
+.build-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1rem;
+  margin: 0;
+}
+.build-grid img { display: block; height: auto; aspect-ratio: 3 / 2; }
+.build-grid figcaption {
+  margin-top: 0.5rem;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
 /* ── Prev / next footer nav ───────────────────────────────────── */
 .project-pagination {
   display: flex;
@@ -322,6 +346,8 @@
   .project-links { margin-left: 0; padding: 0.75rem 1.5rem; }
   .project-gallery { grid-template-columns: 1fr; }
   .project-gallery img { height: 220px; }
+  .build-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem 0.75rem; }
+  .build-grid img { height: auto; }
   .pagination-link { max-width: 100%; }
 }
 
@@ -343,10 +369,12 @@
 .project-cover video {
   display: block;
   width: 100%;
+  height: auto;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--bg-tinted);
 }
+.cover-note { margin-top: 0.7rem; font-size: var(--fs-sm); color: var(--text-muted); }
 
 /* Wide tables scroll inside their own box on phones instead of widening the page */
 @media (max-width: 768px) {

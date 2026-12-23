@@ -633,6 +633,14 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--text-secondary);
   margin-bottom: var(--sp-6);
 }
+.about-photo {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
 .skills { border-top: 1px solid var(--border); margin-bottom: var(--sp-4); }
 .skills > div {
   display: grid;
@@ -744,6 +752,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hero-model { height: min(56vw, 260px); }
   .hero-model-still, .hero-model model-viewer { --bleed: 8%; }
   .oss-grid, .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .about-photo { max-width: 260px; }
 }
 @media (max-width: 768px) {
   .services-grid { grid-template-columns: 1fr; }
