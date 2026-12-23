@@ -276,6 +276,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   max-width: var(--container);
   margin: 0 auto;
   padding: 7rem var(--gutter) var(--sp-4);
+  overflow-x: clip;   /* the board may reach past its box, but must not widen the page */
 }
 .hero-grid {
   display: grid;
@@ -310,17 +311,21 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   position: relative;
   height: clamp(280px, 32vw, 420px);
 }
+.hero-model-still,
+.hero-model model-viewer {
+  /* drawn a little larger than its box, so the board is big but never cropped as it turns */
+  --bleed: 12%;
+  position: absolute;
+  inset: calc(-1 * var(--bleed));
+  width: calc(100% + 2 * var(--bleed));
+  height: calc(100% + 2 * var(--bleed));
+  max-width: none;
+}
 .hero-model-still {
-  width: 100%;
-  height: 100%;
   object-fit: contain;   /* a frame captured from the 3D model, so the swap is seamless */
   transition: opacity 0.5s var(--ease);
 }
 .hero-model model-viewer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   --poster-color: transparent;
   background-color: transparent;
   opacity: 0;
@@ -737,6 +742,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .hero { min-height: 0; padding-top: 6.5rem; }
   .hero-grid { grid-template-columns: 1fr; gap: var(--sp-5); }
   .hero-model { height: min(56vw, 260px); }
+  .hero-model-still, .hero-model model-viewer { --bleed: 8%; }
   .oss-grid, .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: var(--sp-6); }
 }
 @media (max-width: 768px) {
@@ -914,7 +920,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 @supports (animation-timeline: view()) and (animation-range: entry) {
   @media (prefers-reduced-motion: no-preference) {
     /* Hero: the words drift off as the board comes forward */
-    .hero { view-timeline: --hero block; view-timeline-inset: 0; overflow-x: clip; }   /* clip: the growing board must not widen the page */
+    .hero { view-timeline: --hero block; view-timeline-inset: 0; }
     .hero-model {
       animation: hero-board linear both;
       animation-timeline: --hero;

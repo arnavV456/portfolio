@@ -263,8 +263,9 @@ function track(path, title) {
       src: box.dataset.modelSrc,
       alt: box.querySelector('img')?.alt || '',
       'camera-controls': '', 'disable-pan': '',
-      'shadow-intensity': '0.9', 'shadow-softness': '0.8', exposure: '1.1',
-      'camera-orbit': '35deg 58deg auto', 'field-of-view': '30deg',
+      'disable-zoom': '',   // the wheel must scroll the page, not zoom the board
+      'shadow-intensity': '0.9', 'shadow-softness': '0.8', exposure: '1.05',
+      'camera-orbit': '-28deg 52deg 96%', 'field-of-view': '30deg',
       'min-camera-orbit': 'auto 20deg auto', 'max-camera-orbit': 'auto 85deg auto',
       'interaction-prompt': 'none',
     };
@@ -280,14 +281,14 @@ function track(path, title) {
   // view to nearly straight down. A drag still works: only the tilt follows
   // the scroll, and only while you are scrolling.
   function tipWithScroll(mv) {
-    const FROM = 58, TO = 22;   // degrees from straight above
+    const FROM = 52, TO = 22;   // degrees from straight above
     let queued = false;
     function update() {
       queued = false;
       if (!mv.getCameraOrbit || box.getBoundingClientRect().bottom < 0) return;
       const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.7)));
       const tilt = FROM + (TO - FROM) * p;
-      mv.cameraOrbit = mv.getCameraOrbit().theta + 'rad ' + tilt + 'deg auto';
+      mv.cameraOrbit = mv.getCameraOrbit().theta + 'rad ' + tilt + 'deg ' + (96 + 6 * p) + '%';   // ease back a little so it never crops from above
     }
     window.addEventListener('scroll', () => {
       if (!queued) { queued = true; requestAnimationFrame(update); }
