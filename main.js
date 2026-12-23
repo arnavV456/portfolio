@@ -273,6 +273,26 @@ function track(path, title) {
     // Swap only once the model has rendered; if anything fails, the still image stays.
     mv.addEventListener('load', () => box.classList.add('is-3d'), { once: true });
     box.appendChild(mv);
+    if (!reduceMotion) tipWithScroll(mv);
+  }
+
+  // As the hero scrolls away the board tips up to face you, from the angled
+  // view to nearly straight down. A drag still works: only the tilt follows
+  // the scroll, and only while you are scrolling.
+  function tipWithScroll(mv) {
+    const FROM = 58, TO = 22;   // degrees from straight above
+    let queued = false;
+    function update() {
+      queued = false;
+      if (!mv.getCameraOrbit || box.getBoundingClientRect().bottom < 0) return;
+      const p = Math.min(1, Math.max(0, scrollY / (innerHeight * 0.7)));
+      const tilt = FROM + (TO - FROM) * p;
+      mv.cameraOrbit = mv.getCameraOrbit().theta + 'rad ' + tilt + 'deg auto';
+    }
+    window.addEventListener('scroll', () => {
+      if (!queued) { queued = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    mv.addEventListener('load', () => { if (scrollY > 0) update(); }, { once: true });
   }
 
   box.addEventListener('pointerdown', start, { once: true });
@@ -285,4 +305,61 @@ function track(path, title) {
   const afterLoad = () => whenIdle(start, { timeout: 3000 });
   if (document.readyState === 'complete') afterLoad();
   else window.addEventListener('load', afterLoad, { once: true });
+})();
+
+/* Nav: mark the section you are in */
+(function () {
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const link = links.find(a => a.hash === '#' + e.target.id);
+      if (!link) return;
+      if (e.isIntersecting) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-45% 0px -55% 0px' });
+  sections.forEach(s => io.observe(s));
+})();
+
+/* Project stack: tabbing back to a panel that is covered by a later one
+   scrolls it into the open, so keyboard focus is never hidden. */
+(function () {
+  const stack = document.querySelector('.stack');
+  if (!stack) return;
+  const items = [...stack.children];
+  stack.addEventListener('focusin', e => {
+    if (!e.target.matches(':focus-visible')) return;
+    const i = items.indexOf(e.target.closest('.stack-item'));
+    if (i < 0 || getComputedStyle(items[i]).position !== 'sticky') return;
+    let y = stack.getBoundingClientRect().top + scrollY;
+    for (let k = 0; k < i; k++) y += items[k].offsetHeight + parseFloat(getComputedStyle(items[k + 1]).marginTop);
+    window.scrollTo({ top: y - parseFloat(getComputedStyle(items[i]).top) });
+  });
+})();
+
+/* Page transitions: name the picture of the project being opened (or being
+   left, on the way back) so the browser can morph it into the cover image. */
+(function () {
+  function nameThumb(url) {
+    if (!url) return null;
+    const path = new URL(url).pathname;
+    const card = [...document.querySelectorAll('a.panel, a.project-card')].find(a => a.pathname === path);
+    const img = card && card.querySelector('img');
+    if (img) img.style.viewTransitionName = 'cover';
+    return img;
+  }
+  async function during(transition, url) {
+    if (!transition) return;
+    const img = nameThumb(url);
+    if (!img) return;
+    try { await transition.finished; } catch (_) { /* skipped */ }
+    img.style.viewTransitionName = '';
+  }
+  window.addEventListener('pageswap', e => during(e.viewTransition, e.activation && e.activation.entry.url));
+  window.addEventListener('pagereveal', e => {
+    const from = window.navigation && navigation.activation && navigation.activation.from;
+    during(e.viewTransition, from && from.url);
+  });
 })();

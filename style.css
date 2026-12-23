@@ -235,7 +235,8 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--text-secondary);
   transition: color 0.15s;
 }
-.nav-links a:hover { color: var(--text); }
+.nav-links a:hover,
+.nav-links a[aria-current] { color: var(--text); }
 .nav-right { display: flex; align-items: center; gap: var(--sp-3); }
 .nav-resume {
   font-size: var(--fs-sm);
@@ -330,12 +331,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 /* model-viewer's default loading bar */
 .hero-model model-viewer::part(default-progress-bar) { display: none; }
 
-/* ── PROJECT CARDS (one style, used on home and projects page) ── */
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sp-5);
-}
+/* ── PROJECT CARDS (projects page) ── */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
@@ -731,9 +727,6 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 
 /* ── RESPONSIVE ────────────────────────────────────────────── */
-@media (max-width: 1024px) {
-  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 900px) {
   .hero { min-height: 0; padding-top: 6.5rem; }
   .hero-grid { grid-template-columns: 1fr; gap: var(--sp-5); }
@@ -741,7 +734,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   .oss-grid, .about-grid, .contact-wrap { grid-template-columns: 1fr; gap: var(--sp-6); }
 }
 @media (max-width: 768px) {
-  .work-grid, .services-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
   .skills > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .process li:not(:last-child)::after { display: none; }
   .nav-toggle { display: flex; }
@@ -771,16 +764,16 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 .section--flush { padding-top: 0; }
 
 /* ── WRITING ─────────────────────────────────────────────── */
-.writing-list { list-style: none; padding: 0; margin: var(--sp-6) 0 0; display: grid; gap: var(--sp-3); }
+.writing-list { list-style: none; padding: 0; margin: var(--sp-6) 0 0; border-top: 1px solid var(--border); }
 .writing-item a {
   display: block;
-  padding: var(--sp-4) var(--sp-5);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  transition: border-color 0.15s;
+  padding: var(--sp-5) 0;
+  border-bottom: 1px solid var(--border);
 }
-.writing-item a:hover { border-color: var(--text-muted); }
+.writing-item h3 { transition: color 0.15s; }
+.writing-item h3 span { display: inline-block; transition: transform 0.2s var(--ease); }
+.writing-item a:hover h3 { color: var(--accent); }
+.writing-item a:hover h3 span { transform: translate(2px, -2px); }
 .writing-item h3 { font-size: var(--fs-md); font-weight: 600; color: var(--text); margin: var(--sp-1) 0; }
 .writing-item h3 span { color: var(--text-muted); font-weight: 400; }
 .writing-item p { font-size: var(--fs-sm); color: var(--text-secondary); margin: 0; }
@@ -823,3 +816,184 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .not-found .section-heading { margin-bottom: var(--sp-3); }
 .not-found .page-sub { margin-bottom: var(--sp-6); }
+
+/* ── FLAGSHIP STACK (home) ─────────────────────────────────────
+   Large panels, one per screen. Each sticks in the middle of the window and
+   the next slides over it. This part is plain position: sticky, so it works
+   in every browser; the shrinking and fading below are extras. */
+.stack {
+  --panel-h: clamp(440px, calc(100svh - 200px), 620px);
+  --panel-gap: clamp(3rem, 12vh, 8rem);
+  /* centred in the space under the 60px nav */
+  --panel-top: calc(60px + (100svh - 60px - var(--panel-h)) / 2 - 12px);
+}
+/* margin-top, not bottom: a bottom margin would push stuck panels up early */
+.stack-item + .stack-item { margin-top: var(--panel-gap); }
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  min-height: var(--panel-h);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transform-origin: 50% 0;
+}
+.panel-media { position: relative; overflow: hidden; background: var(--bg-tinted); }
+.panel-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panel-media--right img { object-position: 100% 50%; }   /* keep the simulation in view */
+.panel-media--board {
+  background:
+    radial-gradient(120% 90% at 50% 38%, var(--board-glow) 0%, transparent 70%),
+    var(--board-bg);
+}
+.panel-media--board img {
+  object-fit: contain;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  filter: drop-shadow(0 18px 18px var(--board-shadow));
+}
+.panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.panel h3 {
+  font-size: clamp(1.375rem, 2.6vw, 2.125rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.panel p { color: var(--text-secondary); }
+.nowrap { white-space: nowrap; }
+.panel-more { font-size: var(--fs-sm); font-weight: 500; color: var(--accent); }
+.panel:hover .panel-more { text-decoration: underline; text-underline-offset: 4px; }
+.panel:focus-visible { border-radius: var(--radius-lg); }
+
+@media (max-width: 768px) {
+  .stack { --panel-h: 525px; --panel-gap: 3rem; }
+  .panel { grid-template-columns: 1fr; grid-template-rows: 190px 1fr; }
+  .panel-body { gap: var(--sp-3); }
+  .panel p { font-size: var(--fs-sm); line-height: 1.55; }
+  .panel-media--board img { padding: var(--sp-4) var(--sp-5); }
+}
+/* Stick only where a whole panel fits on screen */
+@media (min-height: 600px) {
+  .stack-item { position: sticky; top: calc(var(--panel-top) + var(--i) * 12px); }
+}
+
+/* ── CLOSING SECTION ───────────────────────────────────────── */
+.contact-heading {
+  font-size: clamp(2.75rem, 7vw, 5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin-bottom: var(--sp-5);
+}
+@media (min-width: 901px) {
+  .about-grid > div:first-child { position: sticky; top: 108px; }
+}
+
+/* ── SCROLL MOTION ─────────────────────────────────────────────
+   Driven by the scroll position itself, in CSS: no scroll-jacking and nothing
+   to load. Content is never hidden waiting for an animation. Browsers without
+   support, and people who ask for reduced motion, get the still layout. */
+@supports (animation-timeline: view()) and (animation-range: entry) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Hero: the words drift off as the board comes forward */
+    .hero { view-timeline: --hero block; view-timeline-inset: 0; }
+    .hero-model {
+      animation: hero-board linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing 0% exit-crossing 90%;
+    }
+    @keyframes hero-board { to { transform: scale(1.12); } }
+
+    /* Panels: the image settles as its panel arrives */
+    .stack { view-timeline: --stack block; view-timeline-inset: 0; }
+    .panel-media img {
+      --y: calc(var(--i) * (var(--panel-h) + var(--panel-gap)));
+      animation: panel-settle linear both;
+      animation-timeline: --stack;
+      animation-range:
+        exit-crossing calc(var(--y) - 100svh)
+        exit-crossing calc(var(--y) - var(--panel-top));
+    }
+    @keyframes panel-settle { from { transform: scale(1.14); } }
+
+    /* Services rise into line; the right column travels a little further */
+    .service {
+      animation: rise linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% entry 100%;   /* in line once fully on screen */
+      --rise: 28px;
+    }
+    .service:nth-child(even) { --rise: 64px; }
+    @keyframes rise { from { translate: 0 var(--rise); } }
+
+    /* The MAVForge demo opens up to full size */
+    .oss-media {
+      animation: open-up linear both;
+      animation-timeline: view(block 0px);
+      animation-range: entry 0% cover 45%;
+    }
+    @keyframes open-up { from { transform: scale(0.86); } }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 901px) {
+    .hero-left {
+      animation: hero-words linear both;
+      animation-timeline: --hero;
+      animation-range: exit-crossing 35% exit-crossing 95%;
+    }
+    @keyframes hero-words { to { transform: translateY(90px); opacity: 0; } }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    /* A covered panel steps back while the next one slides over it */
+    .stack-item:not(:last-child) .panel,
+    .stack-item:not(:last-child) .panel::after {
+      --next: calc((var(--i) + 1) * (var(--panel-h) + var(--panel-gap)) - var(--panel-top));
+      animation: panel-back linear both;
+      animation-timeline: --stack;
+      animation-range:
+        exit-crossing calc(var(--next) - var(--panel-h))
+        exit-crossing var(--next);
+    }
+    .stack-item:not(:last-child) .panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      animation-name: panel-fade;
+    }
+    @keyframes panel-back { to { transform: scale(0.94); } }
+    @keyframes panel-fade { to { opacity: 0.6; } }
+  }
+}
+
+/* ── PAGE TRANSITIONS ──────────────────────────────────────────
+   Opening a project grows its picture into the cover on the next page.
+   main.js names the picture that was clicked. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.nav, .project-nav { view-transition-name: site-nav; }
+.project-cover > img:first-child { view-transition-name: cover; }
+::view-transition-group(cover) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease);
+  border-radius: var(--radius-lg);
+  overflow: clip;
+}
+::view-transition-old(cover),
+::view-transition-new(cover) { height: 100%; object-fit: cover; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.25s; }

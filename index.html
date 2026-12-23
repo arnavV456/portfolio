@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Embedded systems and UAV engineer: PCB design and review, power electronics, firmware, drone sizing and MAVLink integration. Author of MAVForge, open-source tooling for custom MAVLink messages." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
 
-  <link rel="stylesheet" href="style.css?v=20261221a" />
+  <link rel="stylesheet" href="style.css?v=20261223a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -159,52 +159,65 @@
         <a href="projects.html" class="btn-link">All projects →</a>
       </div>
 
-      <div class="work-grid">
-        <a class="project-card" href="projects/disaster-response-uav.html">
-          <div class="card-thumb"><img src="assets/img/disaster-response-uav/cover.webp" alt="Heavy-lift coaxial UAV for disaster response" loading="lazy" width="1400" height="943" /></div>
-          <div class="card-meta">
-            <div class="card-badges"><span class="badge">Built and flown</span></div>
-            <span class="card-year">2023–24</span>
-          </div>
-          <h3>Autonomous heavy-lift UAV for disaster response</h3>
-          <p>A coaxial heavy-lift UAV with autonomous survivor detection and payload delivery, designed, built and flight-tested end to end.</p>
-          <dl class="card-specs">
-            <div><dt>Endurance</dt><dd>22 min</dd></div>
-            <div><dt>Payload</dt><dd>5 kg</dd></div>
-            <div><dt>Frame</dt><dd>1000 mm</dd></div>
-          </dl>
-        </a>
-
-        <a class="project-card" href="projects/container-inspection.html">
-          <div class="card-thumb"><img src="assets/img/container-inspection/cover.webp" alt="PX4 simulation of the container inspection drone" loading="lazy" width="1400" height="846" /></div>
-          <div class="card-meta">
-            <div class="card-badges"><span class="badge badge-client">Client work</span></div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>Autonomous container inspection drone</h3>
-          <p>An Upwork engagement for Tow-botic Systems: container data parsing, simulation, autonomous inspection planning and a tethered hardware redesign.</p>
-          <dl class="card-specs">
-            <div><dt>Data</dt><dd>BAPLIE</dd></div>
-            <div><dt>Validation</dt><dd>PX4 SITL</dd></div>
-            <div><dt>Hardware</dt><dd>Tethered</dd></div>
-          </dl>
-        </a>
-
-        <a class="project-card" href="projects/usb-radio-interface.html">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-radio-interface/board.webp" alt="Isolated USB radio-to-PC interface board" loading="lazy" width="1243" height="526" /></div>
-          <div class="card-meta">
-            <div class="card-badges"><span class="badge badge-client">Client work</span></div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>Isolated USB radio-to-PC interface</h3>
-          <p>A fully isolated USB-to-radio interface board for a commercial telecom client, compatible with Asterisk chan_usbradio.</p>
-          <dl class="card-specs">
-            <div><dt>Isolation</dt><dd>ADuM3160</dd></div>
-            <div><dt>Control</dt><dd>PTT / COR</dd></div>
-            <div><dt>Fabrication</dt><dd>JLCPCB</dd></div>
-          </dl>
-        </a>
-      </div>
+      <ol class="stack">
+        <li class="stack-item" style="--i: 0">
+          <a class="panel" href="projects/disaster-response-uav.html">
+            <div class="panel-media"><img src="assets/img/disaster-response-uav/cover.webp" alt="Heavy-lift coaxial UAV for disaster response" loading="lazy" width="1400" height="943" /></div>
+            <div class="panel-body">
+              <div class="card-meta">
+                <div class="card-badges"><span class="badge">Built and flown</span></div>
+                <span class="card-year">2023–24</span>
+              </div>
+              <h3>Autonomous heavy-lift UAV for disaster response</h3>
+              <p>A coaxial heavy-lift UAV with autonomous survivor detection and payload delivery, designed, built and flight-tested end to end.</p>
+              <dl class="card-specs">
+                <div><dt>Endurance</dt><dd>22 min</dd></div>
+                <div><dt>Payload</dt><dd>5 kg</dd></div>
+                <div><dt>Frame</dt><dd>1000 mm</dd></div>
+              </dl>
+              <span class="panel-more" aria-hidden="true">View project →</span>
+            </div>
+          </a>
+        </li>
+        <li class="stack-item" style="--i: 1">
+          <a class="panel" href="projects/container-inspection.html">
+            <div class="panel-media panel-media--right"><img src="assets/img/container-inspection/cover.webp" alt="PX4 simulation of the container inspection drone" loading="lazy" width="1400" height="846" /></div>
+            <div class="panel-body">
+              <div class="card-meta">
+                <div class="card-badges"><span class="badge badge-client">Client work</span></div>
+                <span class="card-year">2026</span>
+              </div>
+              <h3>Autonomous container inspection drone</h3>
+              <p>An Upwork engagement for Tow-botic Systems: container data parsing, simulation, autonomous inspection planning and a tethered hardware redesign.</p>
+              <dl class="card-specs">
+                <div><dt>Data</dt><dd>BAPLIE</dd></div>
+                <div><dt>Validation</dt><dd>PX4 SITL</dd></div>
+                <div><dt>Hardware</dt><dd>Tethered</dd></div>
+              </dl>
+              <span class="panel-more" aria-hidden="true">View project →</span>
+            </div>
+          </a>
+        </li>
+        <li class="stack-item" style="--i: 2">
+          <a class="panel" href="projects/usb-radio-interface.html">
+            <div class="panel-media panel-media--board"><img src="assets/img/usb-radio-interface/board.webp" alt="Isolated USB radio-to-PC interface board" loading="lazy" width="1243" height="526" /></div>
+            <div class="panel-body">
+              <div class="card-meta">
+                <div class="card-badges"><span class="badge badge-client">Client work</span></div>
+                <span class="card-year">2026</span>
+              </div>
+              <h3>Isolated USB <span class="nowrap">radio-to-PC</span> interface</h3>
+              <p>A fully isolated USB-to-radio interface board for a commercial telecom client, compatible with Asterisk chan_usbradio.</p>
+              <dl class="card-specs">
+                <div><dt>Isolation</dt><dd>ADuM3160</dd></div>
+                <div><dt>Control</dt><dd>PTT / COR</dd></div>
+                <div><dt>Fabrication</dt><dd>JLCPCB</dd></div>
+              </dl>
+              <span class="panel-more" aria-hidden="true">View project →</span>
+            </div>
+          </a>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -450,7 +463,6 @@
     </div>
   </section>
 
-  <!-- ABOUT -->
   <!-- WRITING -->
   <section id="writing" class="section section-tinted">
     <div class="container">
@@ -510,6 +522,7 @@
     </div>
   </section>
 
+  <!-- ABOUT -->
   <section id="about" class="section">
     <div class="container about-grid">
       <div>
@@ -537,7 +550,7 @@
     <div class="container contact-wrap">
       <div>
         <p class="eyebrow">Contact</p>
-        <h2 class="section-heading">Get in touch</h2>
+        <h2 class="section-heading contact-heading">Get in touch</h2>
         <p class="contact-sub">
           Email is the quickest way to reach me. For fixed-scope work you can also hire me through Upwork.
         </p>
@@ -577,6 +590,6 @@
     <span>© 2026 Arnav Verma </span>
   </footer>
 
-  <script src="main.js?v=20261221a"></script>
+  <script src="main.js?v=20261223a"></script>
 </body>
 </html>
