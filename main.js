@@ -172,8 +172,8 @@ function track(path, title) {
         mv.setAttribute('rotation-per-second', '16deg');
         mv.setAttribute('shadow-intensity', '0.9');
         mv.setAttribute('shadow-softness', '0.8');
-        mv.setAttribute('exposure', '1.1');
-        mv.setAttribute('camera-orbit', '35deg 58deg auto');
+        mv.setAttribute('exposure', '1.05');
+        mv.setAttribute('camera-orbit', '-28deg 52deg auto');
         mv.setAttribute('field-of-view', '30deg');
         mv.setAttribute('min-camera-orbit', 'auto 20deg auto');
         mv.setAttribute('max-camera-orbit', 'auto 85deg auto');
