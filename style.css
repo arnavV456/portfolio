@@ -476,6 +476,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 }
 .service .service-price { color: var(--text); }
 .service-more {
+  pointer-events: none;   /* its hover slide lifts it above the card's button; let clicks through */
   font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--accent);
