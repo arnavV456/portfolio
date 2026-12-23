@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Embedded systems and UAV engineer: PCB design and review, power electronics, firmware, drone sizing and MAVLink integration. Author of MAVForge, open-source tooling for custom MAVLink messages." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
 
-  <link rel="stylesheet" href="style.css?v=20261223a" />
+  <link rel="stylesheet" href="style.css?v=20261223b" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -67,6 +67,14 @@
           "@type": "OfferCatalog",
           "name": "Services",
           "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Autonomous drone software",
+                "url": "https://arnavv456.github.io/portfolio/#service-drone-autonomy"
+              }
+            },
             {
               "@type": "Offer",
               "itemOffered": {
@@ -229,6 +237,19 @@
       <p class="section-intro">Fixed scope and price agreed up front; written report or working code delivered.</p>
 
       <div class="services-grid">
+        <article class="service service--lead">
+          <p class="service-tags">PX4 · ArduPilot · MAVSDK · ROS 2 · Gazebo · Raspberry Pi</p>
+          <h3><button type="button" class="service-open" data-service="drone-autonomy" aria-haspopup="dialog">Autonomous drone software</button></h3>
+          <p>I build the software that lets your drone fly its mission on its own: mission planning, the companion computer that runs it, and a simulation to prove it before you fly.</p>
+          <div class="service-proofs">
+            <a class="service-proof" href="projects/container-inspection.html">Example: container inspection, client work →</a>
+            <a class="service-proof" href="projects/disaster-response-uav.html">Example: heavy-lift UAV, built and flown →</a>
+          </div>
+          <div class="service-foot">
+            <p class="service-price">Quoted per project</p>
+            <span class="service-more" aria-hidden="true">Details &rarr;</span>
+          </div>
+        </article>
         <article class="service">
           <p class="service-tags">ArduPilot · PX4 · MAVSDK · QGC · Mission Planner</p>
           <h3><button type="button" class="service-open" data-service="mavlink" aria-haspopup="dialog">MAVLink integration</button></h3>
@@ -271,6 +292,41 @@
         </article>
       </div>
 
+      <dialog class="service-dialog" id="service-drone-autonomy" aria-labelledby="service-drone-autonomy-title">
+        <div class="service-dialog-head">
+          <div>
+            <p class="service-tags">PX4 · ArduPilot · MAVSDK · ROS 2 · Gazebo · Raspberry Pi</p>
+            <h3 id="service-drone-autonomy-title">Autonomous drone software</h3>
+          </div>
+          <button type="button" class="service-close" aria-label="Close">&times;</button>
+        </div>
+        <p class="service-dialog-lead">I build the software that lets your drone fly its mission on its own: mission planning, the companion computer that runs it, and a simulation to prove it before you fly.</p>
+        <div class="service-dialog-cols">
+          <div>
+            <h4>What you get</h4>
+            <ul>
+              <li>Mission software for your task, such as area scans, inspection routes or payload release, using MAVSDK-Python or ROS 2.</li>
+              <li>A Raspberry Pi companion computer connected to your PX4 or ArduPilot flight controller.</li>
+              <li>Onboard camera detection with OpenCV, if the mission needs it.</li>
+              <li>A PX4 SITL and Gazebo simulation of your mission, built from your own site data where you have it.</li>
+              <li>The source code, with notes on how to run and change it.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What I need from you</h4>
+            <ul>
+              <li>What the drone has to do, and where it will fly.</li>
+              <li>Your airframe, flight controller and companion computer, if already chosen.</li>
+              <li>Who will run the flight tests, and any deadline.</li>
+            </ul>
+          </div>
+        </div>
+          <p class="service-note">Not sure it will work? Start with the simulation: a smaller first step before you commit to hardware.</p>
+        <div class="service-dialog-foot">
+          <p class="service-price">Quoted per project</p>
+          <a href="mailto:arnav04verma@gmail.com?subject=Quote%20request%3A%20Autonomous%20drone%20software" class="btn-primary">Request a quote</a>
+        </div>
+      </dialog>
       <dialog class="service-dialog" id="service-mavlink" aria-labelledby="service-mavlink-title">
         <div class="service-dialog-head">
           <div>
@@ -590,6 +646,6 @@
     <span>© 2026 Arnav Verma </span>
   </footer>
 
-  <script src="main.js?v=20261223a"></script>
+  <script src="main.js?v=20261223b"></script>
 </body>
 </html>

@@ -457,6 +457,11 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   color: var(--text-muted);
 }
 .service h3 { font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em; }
+/* The main offer: full width, larger type */
+.service--lead { grid-column: 1 / -1; gap: var(--sp-3); padding: clamp(1.5rem, 3.5vw, 2.5rem); border-color: var(--testimonial-border); }
+.service--lead h3 { font-size: var(--fs-xl); letter-spacing: -0.025em; line-height: 1.15; }
+.service.service--lead > p:not(.service-tags) { font-size: var(--fs-md); max-width: 44rem; }
+.service-proofs { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); }
 .service-open { font: inherit; text-align: left; padding: 0; }
 .service-open::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .service-open:focus-visible { outline: none; }
@@ -936,7 +941,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
       animation-range: entry 0% entry 100%;   /* in line once fully on screen */
       --rise: 28px;
     }
-    .service:nth-child(even) { --rise: 64px; }
+    .service:nth-child(n+2):nth-child(odd) { --rise: 64px; }   /* the lead card is first, so odd = right column */
     @keyframes rise { from { translate: 0 var(--rise); } }
 
     /* The MAVForge demo opens up to full size */
