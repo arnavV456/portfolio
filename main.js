@@ -56,8 +56,10 @@ function track(path, title) {
   btns.forEach(btn => {
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter;
-      btns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      btns.forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       cards.forEach(card => {
         const tags = (card.dataset.tags || '').split(' ');
         card.style.display = (f === 'all' || tags.includes(f)) ? '' : 'none';
@@ -66,14 +68,18 @@ function track(path, title) {
   });
 })();
 
-/* Lightbox for project gallery images (only runs on project pages).
-   Works with mouse, touch and keyboard: Tab to an image, Enter or Space to
-   enlarge it, Escape (or the close button, or a click) to close it. Focus
-   returns to the image you opened. */
+/* Pictures on project pages enlarge when clicked. Works with mouse, touch and
+   keyboard: Tab to an image, Enter or Space to enlarge it, Escape (or the close
+   button, or a click) to close it. Focus returns to the image you opened. */
 (function () {
-  const lb = document.querySelector('.lightbox');
-  if (!lb) return;
-  const lbImg = lb.querySelector('img');
+  const pictures = document.querySelectorAll('.project-figure img, .build-grid img, .project-cover img');
+  if (!pictures.length) return;
+  const lb = document.createElement('div');
+  lb.className = 'lightbox';
+  const lbImg = document.createElement('img');
+  lbImg.alt = '';
+  lb.append(lbImg);
+  document.body.append(lb);
   lb.setAttribute('role', 'dialog');
   lb.setAttribute('aria-modal', 'true');
   lb.setAttribute('aria-label', 'Enlarged image');
@@ -102,7 +108,7 @@ function track(path, title) {
     if (opener) opener.focus();
   }
 
-  document.querySelectorAll('.project-gallery img, .project-cover img').forEach(img => {
+  pictures.forEach(img => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
     img.setAttribute('aria-label', 'Enlarge image' + (img.alt ? ': ' + img.alt : ''));
@@ -118,6 +124,50 @@ function track(path, title) {
     if (e.key === 'Escape') shut();
     // The close button is the only control inside, so keep focus on it.
     if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
+  });
+})();
+
+/* Looping videos get a pause button. With reduced motion turned on they start
+   paused, showing their first picture. */
+(function () {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.video-box').forEach(box => {
+    const video = box.querySelector('video');
+    const btn = box.querySelector('.video-toggle');
+    if (!video || !btn) return;
+    const sync = () => {
+      btn.classList.toggle('paused', video.paused);
+      btn.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+    };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    btn.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
+    if (still) { video.autoplay = false; video.pause(); }
+    btn.hidden = false;
+    sync();
+  });
+})();
+
+/* Copy button next to the email address */
+(function () {
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    const source = document.getElementById(btn.dataset.copy);
+    if (!source) return;
+    let timer;
+    btn.addEventListener('click', async () => {
+      let ok = true;
+      try {
+        await navigator.clipboard.writeText(source.textContent.trim());
+      } catch (_) {
+        // no clipboard access: select the address so it can be copied by hand
+        getSelection().selectAllChildren(source);
+        ok = false;
+      }
+      btn.textContent = ok ? 'Copied' : 'Selected';
+      track('contact/copy-email', 'Copied the email address');
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+    });
   });
 })();
 

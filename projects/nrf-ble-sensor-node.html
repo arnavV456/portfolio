@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>nRF52840 BLE Sensor Node - Arnav Verma</title>
-  <meta name="description" content="A compact 30×35mm BLE sensor node built around the nRF52840, with USB-C Li-ion charging and power-path management, onboard microSD data logging, and a hand-routed 50Ω PCB antenna feed." />
+  <meta name="description" content="A 35 × 30 mm Bluetooth Low Energy sensor board with a BMI270 motion sensor, microSD logging, USB-C lithium charging and a 50 Ω antenna feed." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/nrf-ble-sensor-node.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -13,148 +13,136 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/nrf-ble-sensor-node.html" />
   <meta property="og:title" content="nRF52840 BLE Sensor Node - Arnav Verma" />
-  <meta property="og:description" content="A compact 30×35mm BLE sensor node built around the nRF52840, with USB-C Li-ion charging and power-path management, onboard microSD data logging, and a hand-routed 50Ω PCB antenna feed." />
+  <meta property="og:description" content="A 35 × 30 mm Bluetooth sensor board with a BMI270 motion sensor, microSD logging and USB-C charging." />
   <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/nrf-ble-sensor-node/pcb-render.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="nRF52840 BLE Sensor Node - Arnav Verma" />
-  <meta name="twitter:description" content="A compact 30×35mm BLE sensor node built around the nRF52840, with USB-C Li-ion charging and power-path management, onboard microSD data logging, and a hand-routed 50Ω PCB antenna feed." />
+  <meta name="twitter:description" content="A 35 × 30 mm Bluetooth sensor board with a BMI270 motion sensor, microSD logging and USB-C charging." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/nrf-ble-sensor-node/pcb-render.png" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-green">PCB Design</span>
-      <span class="badge badge-blue">Embedded</span>
-    </div>
-    <h1 class="project-title">nRF52840 BLE Sensor Node</h1>
-    <p class="project-tagline">
-      A compact 30×35mm Bluetooth Low Energy sensor node built around the
-      nRF52840, with USB-C Li-ion charging and power-path management,
-      onboard microSD data logging, and a hand-routed 50Ω PCB antenna feed -
-      designed from the datasheet up and taken through clean ERC/DRC.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-status">Design complete</span>
+        <span class="badge badge-green">PCB Design</span>
+        <span class="badge badge-blue">Embedded</span>
+      </div>
+      <h1 class="project-title">nRF52840 BLE Sensor Node</h1>
+      <p class="project-tagline">A 35 × 30 mm Bluetooth sensor board: it senses motion, logs to a microSD card and charges its battery over USB-C.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">nRF52840</span>
-        <span class="stat-label">BLE 5.x SoC</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">nRF52840</span>
+          <span class="stat-label">Bluetooth Low Energy chip</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">BMI270</span>
+          <span class="stat-label">Motion sensor</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">35 × 30 mm</span>
+          <span class="stat-label">Four-layer board</span>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">MCP73871</span>
-        <span class="stat-label">USB-C charge + power-path</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">30×35mm</span>
-        <span class="stat-label">Four-layer PCB</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/nrf-ble-sensor-node/board.glb?v=2" data-model-alt="Interactive 3D render of the nRF52840 BLE Sensor Node PCB">
-    <img src="../assets/img/nrf-ble-sensor-node/board.webp?v=2" alt="nRF52840 BLE Sensor Node board 3D render" width="1194" height="1018" />
+  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/nrf-ble-sensor-node/board.glb?v=2" data-model-alt="Interactive 3D model of the nRF52840 BLE Sensor Node">
+    <img src="../assets/img/nrf-ble-sensor-node/board.webp?v=2" alt="nRF52840 BLE Sensor Node, 3D render" width="1194" height="1018" />
     <button class="project-3d-toggle" type="button">
       <span class="project-3d-toggle-icon">⟳</span> View in 3D
     </button>
   </div>
 
   <div class="project-body">
-    <h2>Overview</h2>
+    <h2>What it's for</h2>
     <p>
-      Designed a 30×35mm BLE sensor node around the nRF52840 QFN, built for
-      battery-powered field logging: USB-C in, Li-ion charging and power-path
-      management on the way through, a regulated 3.3V rail, onboard microSD
-      storage, and a matched PCB antenna feed. The board was built up
-      pin-by-pin from the MCP73871 and TPS7A20 datasheets rather than copied
-      from a reference layout, then routed, silkscreened, and verified
-      through clean ERC and DRC.
+      Recording motion away from a computer. The board pairs a BMI270 accelerometer and gyroscope
+      with an nRF52840, stores data on a microSD card, and has Bluetooth Low Energy for reading it
+      without a cable.
     </p>
 
+    <h2>How it works</h2>
+    <ul>
+      <li><strong>Charging:</strong> an MCP73871 charges the lithium cell from USB-C and powers the board at the same time, so it keeps running while it charges</li>
+      <li><strong>Supply:</strong> a TPS7A20 regulator gives a clean 3.3 V and uses only 6.5 µA itself, which suits a sensor that sleeps most of the time</li>
+      <li><strong>Radio:</strong> a 50 Ω antenna trace, with its width calculated for this four-layer board</li>
+      <li><strong>Programming:</strong> a 10-pin SWD header, two buttons and an RGB status LED</li>
+    </ul>
+
+    <h2>Layout</h2>
+    <ul>
+      <li>The charger, regulator, processor, radio and card slot share 35 × 30 mm</li>
+      <li>A solid ground layer sits under the radio and digital signals, with ground vias beside the antenna trace</li>
+      <li>Passes KiCad's layout check (DRC) with no errors</li>
+    </ul>
+
     <div class="card-tech">
-      <span>nRF52840</span><span>MCP73871</span><span>TPS7A20</span><span>KiCad</span><span>BLE</span>
-    </div>
-
-    <h2>Functional overview</h2>
-
-    <h3>Power System</h3>
-    <ul>
-      <li>USB-C VBUS feeds the MCP73871 linear charge management IC, which manages Li-ion charging and system power-path simultaneously</li>
-      <li>System load is always sourced from the MCP73871's regulated SYS output, never directly from the battery, so brownout during heavy charge current is avoided</li>
-      <li>Charge current set via PROG1 (~500mA) and termination current via PROG3, with the safety timer left enabled</li>
-      <li>CE tied to VBUS so the charger is only enabled while USB power is present; PG/STAT1/STAT2 status outputs drive onboard LEDs</li>
-      <li>JST battery connector with input, output, and battery bulk capacitance placed per the datasheet's typical application circuit</li>
-    </ul>
-
-    <h3>3.3V Regulation</h3>
-    <ul>
-      <li>TPS7A20 LDO regulates the SYS rail down to a clean 3.3V for the MCU and sensors</li>
-      <li>Selected for its 6.5µA quiescent current and 1.6–6.0V input range, both well suited to a battery-backed, low-duty-cycle sensor node</li>
-      <li>Minimal footprint: single 1µF input and output ceramic capacitor, per datasheet</li>
-    </ul>
-
-    <h3>MCU &amp; RF</h3>
-    <ul>
-      <li>nRF52840 QFN as the BLE radio and application core</li>
-      <li>Hand-routed 50Ω controlled-impedance feed from the chip to the antenna, with trace geometry calculated for the board's stackup</li>
-      <li>Careful escape routing off the QFN's fine-pitch pads, including matched RF and ground return routing back through stitched vias to the L2 ground pour</li>
-    </ul>
-
-    <h3>Data Logging</h3>
-    <ul>
-      <li>Onboard microSD card slot for local sensor data logging independent of the BLE link</li>
-    </ul>
-
-    <h3>User Interface &amp; Debug</h3>
-    <ul>
-      <li>10-pin SWD debug header for programming and in-circuit debugging</li>
-      <li>User and reset tactile buttons</li>
-      <li>RGB status LED</li>
-    </ul>
-
-    <h2>PCB design highlights</h2>
-    <ul>
-      <li>Compact four-layer, 30×35mm layout with a dense mixed-signal component placement (charger, LDO, MCU, RF, and microSD on one board)</li>
-      <li>Controlled-impedance 50Ω antenna trace tuned to the four-layer copper stackup</li>
-      <li>Solid L2 ground plane stitched to the top-layer ground pour with return-path vias placed for RF and digital return continuity</li>
-      <li>Custom silkscreen branding and labeled interfaces (USB, SWD, µSD, BAT, buttons, LEDs) for a clean, product-like finish</li>
-      <li>Clean ERC and DRC verification prior to fabrication</li>
-    </ul>
-
-    <h2>Design tools</h2>
-    <div class="card-tech">
-      <span>nRF52840</span><span>MCP73871</span><span>TPS7A20</span><span>KiCad</span><span>BLE</span>
+      <span>nRF52840</span><span>BMI270</span><span>MCP73871</span><span>TPS7A20</span><span>KiCad</span>
     </div>
   </div>
 
-  <div class="project-pagination">
-    <a href="usb-radio-interface.html" class="pagination-link prev">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Need a board designed or checked?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-pcb-design" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
+    <a href="esp32-flight-controller.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
-      <span class="pagination-title">Isolated USB Radio-to-PC Interface</span>
-    </a>
-    <a href="esp32-flight-controller.html" class="pagination-link next">
-      <span class="pagination-label">Next →</span>
       <span class="pagination-title">ESP32 Brushed Quadcopter Flight Controller</span>
     </a>
-  </div>
+    <a href="ina228-power-monitor.html" class="pagination-link next">
+      <span class="pagination-label">Next →</span>
+      <span class="pagination-title">INA228 Precision Power Monitor</span>
+    </a>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <div class="lightbox"><img src="" alt="" /></div>
-
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>

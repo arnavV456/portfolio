@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All Projects - Arnav Verma</title>
-  <meta name="description" content="All projects by Arnav Verma - avionics, embedded systems, and autonomous UAV engineering." />
+  <meta name="description" content="Drones, circuit boards, radio links and open-source tools by Arnav Verma: client work, builds that have flown, and designs in progress." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects.html" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -13,297 +13,294 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects.html" />
   <meta property="og:title" content="All Projects - Arnav Verma" />
-  <meta property="og:description" content="All projects by Arnav Verma - avionics, embedded systems, and autonomous UAV engineering." />
-  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
+  <meta property="og:description" content="Drones, circuit boards, radio links and open-source tools by Arnav Verma: client work, builds that have flown, and designs in progress." />
+  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="All Projects - Arnav Verma" />
-  <meta name="twitter:description" content="All projects by Arnav Verma - avionics, embedded systems, and autonomous UAV engineering." />
-  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png" />
+  <meta name="twitter:description" content="Drones, circuit boards, radio links and open-source tools by Arnav Verma: client work, builds that have flown, and designs in progress." />
+  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/og-card.png?v=2" />
 
-  <link rel="stylesheet" href="style.css?v=20261223e" />
+  <link rel="stylesheet" href="style.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- NAV -->
   <nav class="nav">
     <a href="index.html" class="nav-logo">ARNAV VERMA</a>
     <ul class="nav-links">
-      <li><a href="index.html#work">Work</a></li>
+      <li><a href="projects.html" aria-current="page">Work</a></li>
       <li><a href="index.html#services">Services</a></li>
+      <li><a href="writing.html">Writing</a></li>
       <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <a href="resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume ↗</a>
+      <a href="index.html#contact" class="nav-cta">Contact</a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
-  <!-- PAGE HEADER -->
-  <main>
+  <main id="main">
   <header class="page-header">
-    <a href="index.html" class="back-link">← Back to home</a>
     <p class="eyebrow">Work</p>
     <h1 class="section-heading">All projects</h1>
     <p class="page-sub">
-      Embedded hardware, UAV, RF and autonomy projects: client work, research and personal builds.
+      Client work, builds that have flown and designs in progress. Each one says how far it got.
     </p>
   </header>
-  
-  <!-- WORK -->
+
   <section class="section section--flush">
     <div class="container">
       <div class="work-header">
-        <div class="filter-bar">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="uav">UAV</button>
-          <button class="filter-btn" data-filter="embedded">Embedded</button>
-           <button class="filter-btn" data-filter="pcb">PCB Design</button>
-          <button class="filter-btn" data-filter="research">Research</button>
-          <button class="filter-btn" data-filter="freelance">Client work</button>
-          <button class="filter-btn" data-filter="opensource">Open source</button>
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="freelance" aria-pressed="false">Client work</button>
+          <button type="button" class="filter-btn" data-filter="uav" aria-pressed="false">Drones</button>
+          <button type="button" class="filter-btn" data-filter="pcb" aria-pressed="false">Circuit boards</button>
+          <button type="button" class="filter-btn" data-filter="power" aria-pressed="false">Power</button>
+          <button type="button" class="filter-btn" data-filter="embedded" aria-pressed="false">Embedded</button>
+          <button type="button" class="filter-btn" data-filter="opensource" aria-pressed="false">Open source</button>
         </div>
       </div>
 
       <div class="projects-grid">
 
-        <!-- MAVForge (open source) -->
-        <a class="project-card" href="projects/mavforge.html" data-tags="opensource uav embedded">
-          <div class="card-thumb"><img src="assets/video/mavforge-studio-poster.webp" alt="MAVForge studio" loading="lazy" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-purple">Open source</span>
-              <span class="badge badge-blue">UAV</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>MAVForge: tooling for custom MAVLink messages</h3>
-          <p class="card-result">Validate · generate integrations · explain dropped messages</p>
-          <p>Open-source toolkit for custom MAVLink messages: design and validate them, generate autopilot and ground-station integrations, and diagnose dropped messages.</p>
-          <div class="card-tech">
-            <span>Python</span><span>MAVLink</span><span>ArduPilot SITL</span><span>Pyodide</span><span>Apache-2.0</span>
-          </div>
-        </a>
-
-
-        <!-- Isolated USB Radio-to-PC Interface (freelance/client) -->
-        <a class="project-card" href="projects/usb-radio-interface.html" data-tags="pcb freelance">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-radio-interface/board.webp?v=2" alt="Isolated USB Radio-to-PC Interface board" loading="lazy" width="1400" height="692" /></div>
+        <a class="project-card" href="projects/disaster-response-uav.html" data-tags="uav embedded">
+          <div class="card-thumb"><img src="assets/img/disaster-response-uav/cover.webp?v=2" alt="The heavy-lift drone in flight, carrying its payload" width="1400" height="943" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
-              <span class="badge badge-client">Client work</span>
-              <span class="badge badge-green">PCB Design</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>Isolated USB Radio-to-PC Interface</h3>
-          <p class="card-result">ADuM3160 USB isolation · dual-OS PTT/COR · JLCPCB-ready</p>
-          <p>A fully isolated USB-to-radio interface board for a commercial telecom client, delivered as a manufacturing-ready KiCad package.</p>
-          <div class="card-tech">
-            <span>ADuM3160</span><span>CM119B</span><span>FT231X</span><span>KiCad</span><span>chan_usbradio</span>
-          </div>
-        </a>
-
-        <!-- nRF52840 BLE Sensor Node -->
-        <a class="project-card" href="projects/nrf-ble-sensor-node.html" data-tags="pcb embedded">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/nrf-ble-sensor-node/board.webp?v=2" alt="nRF52840 BLE Sensor Node board" loading="lazy" width="1194" height="1018" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-green">PCB Design</span>
-              <span class="badge badge-blue">Embedded</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>nRF52840 BLE Sensor Node</h3>
-          <p class="card-result">30×35mm · USB-C Li-ion charging · 50Ω PCB antenna feed</p>
-          <p>A compact nRF52840 BLE sensor node with USB-C Li-ion charging, microSD logging and a hand-routed 50Ω antenna trace.</p>
-          <div class="card-tech">
-            <span>nRF52840</span><span>MCP73871</span><span>TPS7A20</span><span>KiCad</span><span>BLE</span>
-          </div>
-        </a>
-
-        <!-- Universal Isolated SMPS -->
-        <a class="project-card" href="projects/universal-smps.html" data-tags="power-electronics pcb">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/universal-smps/board.webp?v=2" alt="Universal Isolated SMPS" loading="lazy" width="1400" height="980" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-blue">Power Electronics</span>
-              <span class="badge badge-green">PCB Design</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>Universal Isolated SMPS</h3>
-          <p class="card-result">30W output · 4 kV isolation · Universal 85–265VAC input</p>
-          <p>A 30W isolated flyback power supply that turns 85–265 VAC mains into regulated 12V and 5V outputs, with 4 kV isolation.</p>
-          <div class="card-tech">
-            <span>KiCad 9</span><span>TOP244Y</span><span>Flyback</span><span>Isolated Feedback</span><span>EMI Filtering</span>
-          </div>
-        </a>
-
-        <!-- ESP32 Brushed Quadcopter Flight Controller -->
-        <a class="project-card" href="projects/esp32-flight-controller.html" data-tags="uav embedded pcb">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/esp32-flight-controller/board.webp?v=2" alt="ESP32 Brushed Quadcopter Flight Controller board" loading="lazy" width="1242" height="1038" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
+              <span class="badge badge-status">Built and flown</span>
               <span class="badge badge-blue">UAV</span>
-              <span class="badge badge-green">Embedded</span>
-              <span class="badge badge-status">In bring-up</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>ESP32 Brushed Quadcopter Flight Controller</h3>
-          <p class="card-result">ESP32-WROOM-32 · MPU6500 IMU · 4× AO3400A brushed motor drive</p>
-          <p>A custom two-layer flight controller with an onboard IMU and brushed-motor drivers, now in hardware bring-up.</p>
-          <div class="card-tech">
-            <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span><span>Brushed Motor Control</span>
-          </div>
-        </a>
-
-        <!-- 6S UAV Power Distribution Board -->
-        <a class="project-card" href="projects/6s-uav-pdb.html" data-tags="pcb power-electronics uav">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/6s-uav-pdb/board.webp?v=2" alt="6S UAV Power Distribution Board" loading="lazy" width="1359" height="1095" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-green">PCB Design</span>
-              <span class="badge badge-blue">Power Electronics</span>
-              <span class="badge badge-status">Design stage</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>6S UAV Power Distribution Board</h3>
-          <p class="card-result">80A trunk current · 2× TPS5450 regulated rails · 2oz high-current copper</p>
-          <p>A 6S power distribution board with input protection, two regulated 5A rails and an ESC bus sized for 80A.</p>
-          <div class="card-tech">
-            <span>TPS5450</span><span>RD3L01BATTL1</span><span>KiCad</span><span>High-Current PCB</span><span>Power Electronics</span>
-          </div>
-        </a>
-
-        <!-- INA228 Precision Power Monitor -->
-        <a class="project-card" href="projects/ina228-power-monitor.html" data-tags="pcb power-electronics uav">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/ina228-power-monitor/board.webp?v=2" alt="INA228 Precision Power Monitor board" loading="lazy" width="1400" height="734" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-green">PCB Design</span>
-              <span class="badge badge-blue">Power Electronics</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>INA228 Precision Power Monitor - V1</h3>
-          <p class="card-result">24-bit current/voltage/energy · Kelvin-sensed 1mΩ shunt · in-line UAV power validation</p>
-          <p>An in-line module between a UAV's battery and PDB that measures current, voltage, power and energy, to check endurance claims against real data.</p>
-          <div class="card-tech">
-            <span>TI INA228</span><span>KiCad</span><span>High-Side Current Sensing</span><span>Kelvin Sensing</span><span>Precision Analog</span>
-          </div>
-        </a>
-
-        <!-- Disaster Managemnet Drone -->
-       <a class="project-card" href="projects/disaster-response-uav.html" data-tags="uav embedded">
-          <div class="card-thumb"><img src="assets/img/disaster-response-uav/cover.webp?v=2" alt="Fully Autonomous Heavy-Lift UAV for Disaster Response" loading="lazy" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-accent">Flagship</span>
-              <span class="badge badge-blue">UAV</span>
-              <span class="badge badge-green">Embedded</span>
             </div>
             <span class="card-year">2025–26</span>
           </div>
-          <h3>Fully Autonomous Heavy-Lift UAV for Disaster Response</h3>
-          <p class="card-result">22 min endurance · 5 kg payload · fully autonomous</p>
-          <p>A custom 1000mm coaxial UAV, designed, built and flight-tested, with autonomous survivor detection and payload delivery.</p>
+          <h2 class="card-title">Autonomous Heavy-Lift UAV for Disaster Response</h2>
+          <p class="card-result">22 min flight time · 5 kg payload · 1000 mm frame</p>
+          <p>A coaxial drone that searches an area and drops supplies to people who are cut off. I led the build, from airframe to software.</p>
           <div class="card-tech">
-            <span>Pixhawk</span><span>Raspberry Pi</span><span>OpenCV</span><span>4G/LTE</span>
+            <span>Pixhawk</span><span>ArduPilot</span><span>Raspberry Pi</span><span>OpenCV</span><span>4G/LTE</span>
           </div>
         </a>
-            <!-- FHSS Radio -->
-        <a class="project-card" href="projects/fhss-radio.html" data-tags="embedded uav">
-          <div class="card-thumb"><img src="assets/img/fhss-radio/cover.webp" alt="Custom FHSS Radio Link for UAV Swarms" loading="lazy" /></div>
-          <div class="card-meta">
-            <div class="card-badges">
-              <span class="badge badge-blue">Embedded</span>
-              <span class="badge badge-green">UAV</span>
-            </div>
-            <span class="card-year">2026</span>
-          </div>
-          <h3>Custom FHSS Radio Link for UAV Swarms</h3>
-          <p class="card-result">Zero packet loss · 20 hops/sec · 16-channel FHSS</p>
-          <p>A 16-channel frequency-hopping radio link on ESP32 and LoRa, built from scratch and verified on a HackRF waterfall.</p>
-          <div class="card-tech">
-            <span>LoRa</span><span>sx1278</span><span>FHSS</span><span>ESP32</span><span>HackRF One</span>
-          </div>
-        </a>
-            <!-- Container Inspection-->
+
         <a class="project-card" href="projects/container-inspection.html" data-tags="freelance uav">
-          <div class="card-thumb"><img src="assets/img/container-inspection/cover.webp" alt="Autonomous Container Inspection Drone" loading="lazy" /></div>
+          <div class="card-thumb"><img src="assets/img/container-inspection/cover.webp" alt="Simulation of the drone beside stacked containers" width="1400" height="846" /></div>
           <div class="card-meta">
             <div class="card-badges">
               <span class="badge badge-accent">Flagship</span>
-              <span class="badge badge-blue">UAV</span>
               <span class="badge badge-client">Client work</span>
+              <span class="badge badge-blue">UAV</span>
             </div>
             <span class="card-year">2026</span>
           </div>
-          <h3>Autonomous Container Inspection Drone</h3>
-          <p class="card-result">Client engagement · Sim-to-flight pipeline delivered</p>
-          <p>An Upwork engagement for Tow-botic Systems: container data parsing, PX4 simulation, autonomous inspection planning and a tethered redesign.</p>
+          <h2 class="card-title">Autonomous Container Inspection Drone</h2>
+          <p class="card-result">153 containers planned · tested in PX4 simulation</p>
+          <p>Software that turns a ship's loading plan into a drone flight that inspects its refrigerated containers. For <span class="nowrap">Tow-botic</span> Systems.</p>
           <div class="card-tech">
             <span>PX4 SITL</span><span>MAVSDK-Python</span><span>Gazebo</span><span>ROS 2</span>
           </div>
         </a>
 
-        <!-- USB-C PD Trigger Board -->
-        <a class="project-card" href="projects/usb-pd-trigger.html" data-tags="pcb power-electronics">
-          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-pd-trigger/board.webp?v=2" alt="USB-C Power Delivery Trigger Board" loading="lazy" width="1350" height="1100" /></div>
+        <a class="project-card" href="projects/usb-radio-interface.html" data-tags="pcb freelance">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-radio-interface/board.webp?v=2" alt="Isolated USB Radio-to-PC Interface board" width="1400" height="692" /></div>
           <div class="card-meta">
             <div class="card-badges">
+              <span class="badge badge-accent">Flagship</span>
+              <span class="badge badge-client">Client work</span>
               <span class="badge badge-green">PCB Design</span>
-              <span class="badge badge-blue">Power Electronics</span>
             </div>
             <span class="card-year">2026</span>
           </div>
-          <h3>USB-C Power Delivery Trigger Board</h3>
-          <p class="card-result">5V–20V negotiated output · HUSB238 controller</p>
-          <p>A compact USB-C Power Delivery trigger board with jumper-selectable 5–20V output and input protection.</p>
+          <h2 class="card-title">Isolated USB Radio-to-PC Interface</h2>
+          <p class="card-result">160 × 65 mm · 4 layers · delivered ready to order</p>
+          <p>Connects a two-way radio to a computer over USB while keeping the two electrically separate. For a commercial telecom client.</p>
           <div class="card-tech">
-            <span>KiCad</span><span>PCB Design</span><span>Power Electronics</span>
+            <span>ADuM3160</span><span>CM119B</span><span>FT231X</span><span>KiCad</span><span>chan_usbradio</span>
           </div>
         </a>
 
-       <!-- Scout Drone-->
-        <a class="project-card" href="projects/disaster-scout-quadcopter.html" data-tags="uav embedded">
-          <div class="card-thumb"><img src="assets/img/disaster-scout-quadcopter/cover.webp" alt="Disaster Victim Scouting Quadcopter" loading="lazy" /></div>
+        <a class="project-card" href="projects/mavforge.html" data-tags="opensource uav embedded">
+          <div class="card-thumb"><img src="assets/video/mavforge-studio-poster.webp" alt="MAVForge studio" loading="lazy" width="1280" height="720" /></div>
           <div class="card-meta">
-             <div class="card-badges">
+            <div class="card-badges">
+              <span class="badge badge-purple">Open source</span>
+              <span class="badge badge-blue">UAV</span>
+              <span class="badge badge-green">Software</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">MAVForge: tooling for custom MAVLink messages</h2>
+          <p class="card-result">Design · generate integrations · explain dropped messages</p>
+          <p>Open-source toolkit for custom MAVLink messages, from checking a definition to finding out why a message is being dropped.</p>
+          <div class="card-tech">
+            <span>Python</span><span>MAVLink</span><span>ArduPilot SITL</span><span>Pyodide</span><span>Apache-2.0</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/fhss-radio.html" data-tags="embedded uav">
+          <div class="card-thumb"><img src="assets/img/fhss-radio/cover.webp" alt="Two breadboards with ESP32 and LoRa modules" loading="lazy" width="1400" height="788" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">Tested on the bench</span>
               <span class="badge badge-green">Embedded</span>
               <span class="badge badge-blue">UAV</span>
             </div>
             <span class="card-year">2026</span>
           </div>
-          <h3>Disaster Victim Scouting Quadcopter</h3>
-          <p class="card-result">14 in props · real-time onboard victim detection</p>
-          <p>A fast search quadcopter that detects victims on board and passes their GPS coordinates to a companion delivery drone.</p>
+          <h2 class="card-title">Custom FHSS Radio Link for UAV Swarms</h2>
+          <p class="card-result">16 channels · 20 hops a second · no packets lost on the bench</p>
+          <p>A telemetry radio link that hops between channels, so one blocked channel doesn't stop it. Checked on a HackRF waterfall.</p>
           <div class="card-tech">
-            <span>Raspberry Pi</span><span>Computer Vision</span><span>ArduPilot</span>
+            <span>LoRa</span><span>SX1278</span><span>FHSS</span><span>ESP32</span><span>HackRF One</span>
           </div>
         </a>
-        
+
+        <a class="project-card" href="projects/esp32-flight-controller.html" data-tags="uav embedded pcb">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/esp32-flight-controller/board.webp?v=2" alt="ESP32 Brushed Quadcopter Flight Controller board" loading="lazy" width="1242" height="1038" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">In bring-up</span>
+              <span class="badge badge-blue">UAV</span>
+              <span class="badge badge-green">Embedded</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">ESP32 Brushed Quadcopter Flight Controller</h2>
+          <p class="card-result">50 × 51 mm · motor signal measured on the bench</p>
+          <p>A flight controller for a small brushed quadcopter, and how I traced an error in its motor signal to one line of my own code.</p>
+          <div class="card-tech">
+            <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/nrf-ble-sensor-node.html" data-tags="pcb embedded">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/nrf-ble-sensor-node/board.webp?v=2" alt="nRF52840 BLE Sensor Node board" loading="lazy" width="1194" height="1018" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">Design complete</span>
+              <span class="badge badge-green">PCB Design</span>
+              <span class="badge badge-blue">Embedded</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">nRF52840 BLE Sensor Node</h2>
+          <p class="card-result">35 × 30 mm · 4 layers · USB-C charging</p>
+          <p>A Bluetooth sensor board that senses motion, logs to a microSD card and charges its battery over USB-C.</p>
+          <div class="card-tech">
+            <span>nRF52840</span><span>BMI270</span><span>MCP73871</span><span>KiCad</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/ina228-power-monitor.html" data-tags="pcb power uav">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/ina228-power-monitor/board.webp?v=2" alt="INA228 Precision Power Monitor board" loading="lazy" width="1400" height="734" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">Design complete</span>
+              <span class="badge badge-green">PCB Design</span>
+              <span class="badge badge-blue">Power Electronics</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">INA228 Precision Power Monitor</h2>
+          <p class="card-result">20-bit readings · 1 mΩ shunt · sized for 80 A peaks</p>
+          <p>Sits between a drone's battery and its electronics, and records where the energy goes during a flight.</p>
+          <div class="card-tech">
+            <span>TI INA228</span><span>KiCad</span><span>Kelvin sensing</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/6s-uav-pdb.html" data-tags="pcb power uav">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/6s-uav-pdb/board.webp?v=2" alt="6S UAV Power Distribution Board" loading="lazy" width="1359" height="1095" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">Design stage</span>
+              <span class="badge badge-green">PCB Design</span>
+              <span class="badge badge-blue">Power Electronics</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">6S UAV Power Distribution Board</h2>
+          <p class="card-result">80 A motor bus · 2 × 5 A supplies · 4 layers</p>
+          <p>Splits a 6S battery two ways: straight to the motors, and through protection to supplies for the computer and servos.</p>
+          <div class="card-tech">
+            <span>TPS5450</span><span>KiCad</span><span>High-current PCB</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/usb-pd-trigger.html" data-tags="pcb power">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/usb-pd-trigger/board.webp?v=2" alt="USB-C Power Delivery Trigger Board" loading="lazy" width="1350" height="1100" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">Design complete</span>
+              <span class="badge badge-green">PCB Design</span>
+              <span class="badge badge-blue">Power Electronics</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">USB-C Power Delivery Trigger Board</h2>
+          <p class="card-result">5, 9, 12, 15 or 20 V from a USB-C charger</p>
+          <p>Asks a USB-C charger for the voltage you pick with a jumper, and puts it on a screw terminal.</p>
+          <div class="card-tech">
+            <span>HUSB238</span><span>USB-C PD</span><span>KiCad</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/disaster-scout-quadcopter.html" data-tags="uav embedded">
+          <div class="card-thumb"><img src="assets/img/disaster-scout-quadcopter/cover.webp?v=2" alt="The scouting quadcopter on a workbench" loading="lazy" width="1400" height="783" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">In progress</span>
+              <span class="badge badge-blue">UAV</span>
+              <span class="badge badge-green">Embedded</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">Disaster Victim Scouting Quadcopter</h2>
+          <p class="card-result">14 inch propellers · detection on board</p>
+          <p>A light search quadcopter that looks for people with its own camera and computer. Half of a two-drone system.</p>
+          <div class="card-tech">
+            <span>Raspberry Pi</span><span>Computer vision</span><span>ArduPilot</span>
+          </div>
+        </a>
+
+        <a class="project-card" href="projects/universal-smps.html" data-tags="power pcb">
+          <div class="card-thumb card-thumb--board"><img src="assets/img/universal-smps/board.webp?v=2" alt="30 W Universal Mains Power Supply board" loading="lazy" width="1400" height="980" /></div>
+          <div class="card-meta">
+            <div class="card-badges">
+              <span class="badge badge-status">Being corrected</span>
+              <span class="badge badge-blue">Power Electronics</span>
+              <span class="badge badge-green">PCB Design</span>
+            </div>
+            <span class="card-year">2026</span>
+          </div>
+          <h2 class="card-title">30 W Universal Mains Power Supply</h2>
+          <p class="card-result">85–265 V AC in · 12 V, 2.5 A out · not built</p>
+          <p>A mains power supply design, and the faults a check found before any board was made.</p>
+          <div class="card-tech">
+            <span>TOP244Y</span><span>Flyback</span><span>KiCad 9</span>
+          </div>
+        </a>
+
       </div>
     </div>
   </section>
-
-  
-
   </main>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma </span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <script src="main.js?v=20261223e"></script>
+  <script src="main.js?v=20261224a"></script>
 </body>
 </html>

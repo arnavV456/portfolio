@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ESP32 Brushed Quadcopter Flight Controller - Arnav Verma</title>
-  <meta name="description" content="A custom-designed flight controller for a 1S brushed quadcopter, built around the ESP32-WROOM-32 with onboard IMU sensing and direct MOSFET motor drive." />
+  <meta name="description" content="A 50 × 51 mm flight controller for a small brushed quadcopter, built around an ESP32 and an MPU6500 motion sensor, with a measured check of its motor signal." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/esp32-flight-controller.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -13,58 +13,69 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/esp32-flight-controller.html" />
   <meta property="og:title" content="ESP32 Brushed Quadcopter Flight Controller - Arnav Verma" />
-  <meta property="og:description" content="A custom-designed flight controller for a 1S brushed quadcopter, built around the ESP32-WROOM-32 with onboard IMU sensing and direct MOSFET motor drive." />
+  <meta property="og:description" content="A flight controller for a small brushed quadcopter, built around an ESP32, with a measured check of its motor signal." />
   <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/esp32-flight-controller/pcb-render.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ESP32 Brushed Quadcopter Flight Controller - Arnav Verma" />
-  <meta name="twitter:description" content="A custom-designed flight controller for a 1S brushed quadcopter, built around the ESP32-WROOM-32 with onboard IMU sensing and direct MOSFET motor drive." />
+  <meta name="twitter:description" content="A flight controller for a small brushed quadcopter, built around an ESP32, with a measured check of its motor signal." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/esp32-flight-controller/pcb-render.png" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-blue">UAV</span>
-      <span class="badge badge-green">Embedded</span>
-      <span class="badge badge-status">In bring-up</span>
-    </div>
-    <h1 class="project-title">ESP32 Brushed Quadcopter Flight Controller</h1>
-    <p class="project-tagline">
-      A custom-designed flight controller for a 1S brushed quadcopter, built
-      around the ESP32-WROOM-32 with onboard IMU sensing and direct
-      MOSFET-driven motor control - currently in hardware bring-up.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-status">In bring-up</span>
+        <span class="badge badge-blue">UAV</span>
+        <span class="badge badge-green">Embedded</span>
+      </div>
+      <h1 class="project-title">ESP32 Brushed Quadcopter Flight Controller</h1>
+      <p class="project-tagline">A small flight controller for a quadcopter that runs on a single lithium cell: ESP32, motion sensor and four motor drivers on one two-layer board.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">ESP32-WROOM-32</span>
-        <span class="stat-label">Flight controller MCU</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">ESP32-WROOM-32</span>
+          <span class="stat-label">Processor</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">MPU6500</span>
+          <span class="stat-label">6-axis motion sensor</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">4 × AO3400A</span>
+          <span class="stat-label">Motor drivers</span>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">MPU6500</span>
-        <span class="stat-label">6-axis IMU</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">4× AO3400A</span>
-        <span class="stat-label">Brushed motor drive</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/esp32-flight-controller/board.glb?v=2" data-model-alt="Interactive 3D render of the ESP32 Brushed Quadcopter Flight Controller PCB">
-    <img src="../assets/img/esp32-flight-controller/board.webp?v=2" alt="ESP32 Brushed Quadcopter Flight Controller board 3D render" width="1242" height="1038" />
+  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/esp32-flight-controller/board.glb?v=2" data-model-alt="Interactive 3D model of the ESP32 Brushed Quadcopter Flight Controller">
+    <img src="../assets/img/esp32-flight-controller/board.webp?v=2" alt="ESP32 Brushed Quadcopter Flight Controller, 3D render" width="1242" height="1038" />
     <button class="project-3d-toggle" type="button">
       <span class="project-3d-toggle-icon">⟳</span> View in 3D
     </button>
@@ -73,130 +84,99 @@
   <div class="project-body">
     <h2>Overview</h2>
     <p>
-      Designed a custom flight controller board for a 1S brushed quadcopter
-      around the ESP32-WROOM-32, combining onboard MPU6500 IMU sensing with
-      four AO3400A low-side MOSFETs for direct PWM motor drive. The board
-      integrates power regulation, USB-C for programming, and onboard status
-      indicators onto a single compact two-layer PCB.
+      I proved the idea on perfboard first (ESP32 firmware, motion sensor and motor control), then
+      put it on a 50 × 51 mm board in KiCad. The board is in bring-up: checking power, the motion
+      sensor and the motor drivers before flight firmware goes on it.
     </p>
+    <ul>
+      <li>Four low-side MOSFETs drive the brushed motors directly, each with gate and pull-down resistors</li>
+      <li>USB-C for programming and power, and a single-cell LiPo input with a power switch</li>
+      <li>Reset and boot buttons, and status LEDs</li>
+    </ul>
+
+    <h2>Does the motor signal match the command?</h2>
     <p>
-      The board is currently in hardware bring-up - validating power
-      delivery, IMU communication, and motor driver switching ahead of
-      flight firmware integration.
+      A brushed motor's speed follows the PWM duty cycle: the share of time the signal is on. I
+      asked for five duty cycles and measured each one with a Keysight DSOX1204A oscilloscope. The
+      test ran on an ESP32 module on perfboard, with the settings used for the motors
+      (20 kHz, 8-bit).
     </p>
-
-    <h2>Key features</h2>
-    <ul>
-      <li>ESP32-WROOM-32 as the flight controller core</li>
-      <li>MPU6500 6-axis IMU for attitude sensing</li>
-      <li>4× AO3400A low-side MOSFETs for direct brushed-motor PWM drive, with gate and pull-down resistor networks</li>
-      <li>USB-C connector for programming and power</li>
-      <li>1S LiPo input with onboard power switch and bulk/decoupling capacitors</li>
-      <li>Reset and boot/user tactile buttons</li>
-    </ul>
-
-    <h2>Design process</h2>
-    <ul>
-      <li>Validated the core architecture - ESP32 firmware, IMU communication, and PWM motor control - on a breadboard/perfboard proof-of-concept before committing to a custom PCB</li>
-      <li>Laid out a compact two-layer PCB in KiCad, integrating the IMU, motor drivers, power regulation, and USB-C interface onto a single board</li>
-    </ul>
-
-    <div class="card-tech">
-      <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span><span>Brushed Motor Control</span>
-    </div>
-
-    <h2>Testing and validation</h2>
-    <p>
-      Firmware-commanded PWM parameters aren't guaranteed to match what
-      actually appears on the wire - clock divider quantization, LEDC
-      resolution limits, and switching noise can all separate "what the
-      code says" from "what the hardware does." Rather than eyeball the
-      motor-drive signal once on a scope, this was benched as a real
-      measurement problem: a duty-cycle sweep on the board's motor-drive
-      PWM, characterized with numbers instead of a single spot-check.
-    </p>
-
-    <h3>Method</h3>
-    <ul>
-      <li>ESP32-WROOM-32 (Arduino-ESP32 core, LEDC peripheral) driving a single PWM channel at a fixed 20kHz carrier, 8-bit duty resolution - the same peripheral and configuration used for motor drive on this board</li>
-      <li>Keysight DSOX1204A digital storage oscilloscope, 70MHz / 2GSa/s</li>
-      <li>For each commanded duty cycle: capture the waveform, record the scope's automatic frequency/duty measurements, then zoom into a flat region of the signal and measure peak-to-peak noise with manual cursors</li>
-    </ul>
-
     <table class="spec-table">
       <thead>
-        <tr><th>Commanded Duty</th><th>Measured Duty</th><th>Duty Error (pts)</th><th>Noise (mV pk-pk)</th></tr>
+        <tr><th>Asked for</th><th>Sent to the hardware</th><th>Should give</th><th>Measured</th></tr>
       </thead>
       <tbody>
-        <tr><td>10%</td><td>9.77%</td><td>-0.23</td><td>80.0</td></tr>
-        <tr><td>25%</td><td>24.624%</td><td>-0.376</td><td>125.7</td></tr>
-        <tr><td>50%</td><td>49.624%</td><td>-0.376</td><td>81.0</td></tr>
-        <tr><td>75%</td><td>74.624%</td><td>-0.376</td><td>120.75</td></tr>
-        <tr><td>90%</td><td>89.47%</td><td>-0.53</td><td>82.0</td></tr>
+        <tr><td>10%</td><td>25 of 256</td><td>9.77%</td><td>9.77%</td></tr>
+        <tr><td>25%</td><td>63 of 256</td><td>24.61%</td><td>24.62%</td></tr>
+        <tr><td>50%</td><td>127 of 256</td><td>49.61%</td><td>49.62%</td></tr>
+        <tr><td>75%</td><td>191 of 256</td><td>74.61%</td><td>74.62%</td></tr>
+        <tr><td>90%</td><td>229 of 256</td><td>89.45%</td><td>89.47%</td></tr>
       </tbody>
     </table>
-    <p>Frequency held at exactly 20.000kHz across every measurement, with no deviation observed at the scope's measurement resolution.</p>
 
-    <h3>Finding 1 - Duty cycle carries a systematic offset, flat in the middle, growing at the extremes</h3>
+    <h3>The error was in my code, not the hardware</h3>
     <p>
-      Measured duty consistently reads below commanded. Between 25% and
-      75% the offset is a constant -0.376 percentage points, essentially
-      identical at three widely spaced operating points; at the extremes
-      it shrinks toward zero at 10% (-0.23) and grows further at 90%
-      (-0.53). With 8-bit LEDC resolution, some commanded percentages
-      can't be hit exactly (25% quantizes to a true duty of 25.098%, not
-      25.000%), but that alone doesn't explain a bias identical across
-      three widely spaced duty values. A threshold-crossing bias in the
-      scope's own duty measurement, more pronounced on proportionally
-      narrow pulses, fits the pattern better - a hypothesis from the
-      data, not confirmed by isolating the exact mechanism.
+      Every reading came out a little low, by up to half a percentage point. My first guess was
+      the oscilloscope. It was the firmware: it scaled the percentage by 255 and dropped the
+      fraction, while the hardware counts to 256. The number it sent explains every reading to
+      within 0.02 points.
+    </p>
+    <p>
+      Rounding the percentage of 256 instead makes 25, 50 and 75% exact, and brings 10 and 90%
+      within 0.16 points. The frequency held at 20.000 kHz throughout.
     </p>
 
-    <h3>Finding 2 - Noise amplitude is not monotonic with duty cycle</h3>
+    <h3>One open question: noise</h3>
     <p>
-      Noise measured on flat sections of the signal doesn't scale
-      linearly with duty; instead it forms a repeating pattern - roughly
-      80mV at 10%, 50%, and 90% duty, versus 121-126mV at 25% and 75%.
-      The near-identical readings at three widely separated duty values
-      (80.0 / 81.0 / 82.0mV) look like real, repeatable structure rather
-      than measurement scatter. All noise readings stay well below the
-      ~1.65V logic threshold for this 3.3V signal (3-8% of full swing at
-      worst), so none of it affects logic-level integrity in this
-      configuration. A plausible direction is that switching harmonics
-      interact differently with the measurement setup depending on how
-      close the duty cycle sits to a fraction like 1/4, 1/2, or 3/4 of
-      the period, but this hasn't been isolated experimentally.
+      Noise on the flat parts of the signal was about 80 mV at 10, 50 and 90%, but 121 to 126 mV
+      at 25 and 75%. That is under 4% of the 3.3 V signal, so it doesn't affect the logic, but I
+      don't know the cause yet. A frequency (FFT) measurement is the next step.
     </p>
 
-    <div class="project-gallery full-width">
-      <img src="../assets/img/esp32-flight-controller/pwm-bench-test.jpg" alt="Bench setup for the PWM verification test: ESP32 flight controller board under test, Keysight DSOX1204A oscilloscope, and bench power supply" />
+    <figure class="project-figure">
+      <img src="../assets/img/esp32-flight-controller/pwm-bench-test.jpg" alt="Oscilloscope showing the PWM signal, an ESP32 module on perfboard, a laptop and a bench power supply" width="1280" height="720" loading="lazy" />
+      <figcaption>The test setup: oscilloscope, ESP32 module on perfboard, and bench supply.</figcaption>
+    </figure>
+
+    <div class="card-tech">
+      <span>ESP32</span><span>MPU6500</span><span>AO3400A</span><span>KiCad</span><span>PWM</span>
     </div>
-    <p class="img-caption">Bench setup for the duty-cycle sweep - Keysight DSOX1204A oscilloscope, board under test, and bench power supply.</p>
-
-    <h3>What's Next</h3>
-    <ul>
-      <li>Extend the runtime-configurable firmware (<code>SET_DUTY &lt;percent&gt;</code> over serial) so duty cycle can be swept live without reflashing</li>
-      <li>Investigate the noise pattern's root cause directly, likely via frequency-domain (FFT) analysis on the scope at the 25%/75% operating points versus 10%/50%/90%</li>
-    </ul>
   </div>
 
-  <div class="project-pagination">
-    <a href="nrf-ble-sensor-node.html" class="pagination-link prev">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Need a board designed or checked?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-pcb-design" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
+    <a href="fhss-radio.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
+      <span class="pagination-title">Custom FHSS Radio Link for UAV Swarms</span>
+    </a>
+    <a href="nrf-ble-sensor-node.html" class="pagination-link next">
+      <span class="pagination-label">Next →</span>
       <span class="pagination-title">nRF52840 BLE Sensor Node</span>
     </a>
-    <a href="6s-uav-pdb.html" class="pagination-link next">
-      <span class="pagination-label">Next →</span>
-      <span class="pagination-title">6S UAV Power Distribution Board</span>
-    </a>
-  </div>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <div class="lightbox"><img src="" alt="" /></div>
-
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>

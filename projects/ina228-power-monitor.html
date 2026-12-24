@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>INA228 Precision Power Monitor - Arnav Verma</title>
-  <meta name="description" content="A standalone in-line power measurement module built around the TI INA228 that sits between a UAV's battery and its power distribution board, measuring real current, voltage, power, and accumulated energy in flight." />
+  <meta name="description" content="An in-line board that records a drone's battery current, voltage, power and energy during a flight, using TI's 20-bit INA228 and a 1 mΩ Kelvin-sensed shunt." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/ina228-power-monitor.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -13,163 +13,159 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/ina228-power-monitor.html" />
   <meta property="og:title" content="INA228 Precision Power Monitor - Arnav Verma" />
-  <meta property="og:description" content="A standalone in-line power measurement module built around the TI INA228 that sits between a UAV's battery and its power distribution board, measuring real current, voltage, power, and accumulated energy in flight." />
+  <meta property="og:description" content="An in-line board that records where a drone's battery energy goes during a flight, using TI's 20-bit INA228." />
   <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/ina228-power-monitor/pcb-render.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="INA228 Precision Power Monitor - Arnav Verma" />
-  <meta name="twitter:description" content="A standalone in-line power measurement module built around the TI INA228 that sits between a UAV's battery and its power distribution board, measuring real current, voltage, power, and accumulated energy in flight." />
+  <meta name="twitter:description" content="An in-line board that records where a drone's battery energy goes during a flight, using TI's 20-bit INA228." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/ina228-power-monitor/pcb-render.png" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-green">PCB Design</span>
-      <span class="badge badge-blue">Power Electronics</span>
-    </div>
-    <h1 class="project-title">INA228 Precision Power Monitor - V1</h1>
-    <p class="project-tagline">
-      A standalone in-line power measurement module that sits between a
-      UAV's battery and its power distribution board, measuring real
-      current, voltage, power, and accumulated energy in flight - built to
-      turn a spec-sheet endurance number into measured flight data.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-status">Design complete</span>
+        <span class="badge badge-green">PCB Design</span>
+        <span class="badge badge-blue">Power Electronics</span>
+      </div>
+      <h1 class="project-title">INA228 Precision Power Monitor</h1>
+      <p class="project-tagline">A small board that sits between a drone's battery and the rest of its electronics, and records where the energy goes during a flight.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">INA228</span>
-        <span class="stat-label">24-bit I²C power monitor</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">20-bit</span>
+          <span class="stat-label">Current and voltage readings</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">1 mΩ</span>
+          <span class="stat-label">Shunt, Kelvin-sensed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">80 A</span>
+          <span class="stat-label">Peak it is sized for</span>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">1mΩ</span>
-        <span class="stat-label">High-side Kelvin-sensed shunt</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">XT90</span>
-        <span class="stat-label">~90A in-line connectors</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/ina228-power-monitor/board.glb?v=2" data-model-alt="Interactive 3D render of the INA228 Precision Power Monitor PCB">
-    <img src="../assets/img/ina228-power-monitor/board.webp?v=2" alt="INA228 Precision Power Monitor board 3D render" width="1400" height="734" />
+  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/ina228-power-monitor/board.glb?v=2" data-model-alt="Interactive 3D model of the INA228 Precision Power Monitor board">
+    <img src="../assets/img/ina228-power-monitor/board.webp?v=2" alt="INA228 Precision Power Monitor board, 3D render" width="1400" height="734" />
     <button class="project-3d-toggle" type="button">
       <span class="project-3d-toggle-icon">⟳</span> View in 3D
     </button>
   </div>
 
   <div class="project-body">
-    <h2>Overview</h2>
+    <h2>The problem</h2>
     <p>
-      The <a href="disaster-response-uav.html">disaster-response UAV</a>
-      claims 22-minute endurance and a 5kg payload - currently a spec sheet
-      number, not a measured one. This board is an in-line power monitor
-      that sits directly between the battery and the power distribution
-      board, using a TI INA228 to measure real current, voltage, power, and
-      accumulated energy during flight, so that claim can be validated
-      against real flight data instead of taken on faith. It's also a
-      deliberate exercise in precision analog measurement, high-side current
-      sensing, and lab-grade validation - the kind of work that sits behind
-      most analog and power IC roles.
+      Flight time depends on how much current a drone draws, and when. Without a record of that,
+      choosing a battery is guesswork. This board measures current, voltage, power and total energy
+      between the battery and the power distribution board, for drones such as the
+      <a href="disaster-response-uav.html">heavy-lift UAV</a>.
     </p>
 
-    <div class="card-tech">
-      <span>TI INA228</span><span>KiCad</span><span>High-Side Current Sensing</span><span>Kelvin Sensing</span><span>Precision Analog</span>
-    </div>
-
-    <h2>Functional overview</h2>
-
-    <h3>Sensing Architecture</h3>
+    <h2>How it works</h2>
     <ul>
-      <li>TI INA228: a 24-bit high-side current/voltage/power monitor with a hardware energy and charge accumulator - real coulomb counting on-chip, not software integration of sampled current</li>
-      <li>High-side topology: the shunt sits directly in the battery's positive line, with the differential sense path branching off it carrying essentially zero current</li>
-      <li>I²C interface to an external MCU. V1 talks to a Nucleo F441 over jumper wires - there's no onboard MCU, which keeps the new engineering risk isolated to the analog front end</li>
+      <li>All the current passes through a 1 mΩ resistor (the shunt), and a TI INA228 measures the tiny voltage across it</li>
+      <li>The INA228 adds up charge and energy in hardware, so nothing is lost between readings</li>
+      <li>It reports over I²C to an STM32 Nucleo board. This first version has no processor of its own, which keeps the new risk in the measuring circuit</li>
     </ul>
 
-    <h3>Shunt &amp; ADC Range Sizing</h3>
-    <ul>
-      <li>Shunt: ASR-K-7-1G, 1mΩ, 9W, ±2%, ±50ppm/°C, 5930 case - 80mV at 80A, about 49% of full scale, leaving headroom for current spikes</li>
-      <li>ADCRANGE = 0 (±163.84mV full scale) - ADCRANGE = 1 would clip at roughly 41A, well under the peak this board needs to capture</li>
-      <li>CURRENT_LSB ≈ 152.6µA/bit, derived as 80A / 2¹⁹, with SHUNT_CAL ≈ 2000 (13107.2×10⁶ × CURRENT_LSB × R_shunt)</li>
-      <li>80A and 40–50A are answers to two different questions: 80A is a 1–2 second peak, so the shunt value and ADC range are sized against it to avoid clipping; the copper pour is sized against the lower sustained thermal load instead</li>
-    </ul>
-
-    <h3>Signal Filtering &amp; Layout</h3>
-    <ul>
-      <li>10Ω + 10Ω + 1µF differential input filter ahead of the INA228's sense pins, giving roughly an 8kHz cutoff that rejects ESC switching noise</li>
-      <li>Power pour sized 24mm wide in 2oz copper against a 75A rating, well above the real sustained load of 40–50A</li>
-      <li>Kelvin sensing: R2 is a 2-terminal part, so sense quality is entirely a layout problem - sense traces tap at the very edge of R2's pads, symmetric, equal length, 0.25mm, and routed clear of the power pour</li>
-      <li>Single continuous GND pour on both layers, stitched with vias; the INA228's local reference sits away from the main battery-in-to-PDB-out return current corridor</li>
-    </ul>
-
-    <h2>Key design decisions</h2>
+    <h2>Design decisions</h2>
     <table class="spec-table">
       <thead>
-        <tr><th>Parameter</th><th>Value</th><th>Reasoning</th></tr>
+        <tr><th>Part</th><th>Choice</th><th>Why</th></tr>
       </thead>
       <tbody>
-        <tr><td>Shunt (R2)</td><td>ASR-K-7-1G, 1mΩ, 9W, ±2%, ±50ppm/°C, 5930</td><td>80mV at 80A = 49% of full scale, good spike headroom</td></tr>
-        <tr><td>ADC range</td><td>ADCRANGE = 0 (±163.84mV)</td><td>ADCRANGE = 1 would clip at ~41A</td></tr>
-        <tr><td>CURRENT_LSB</td><td>~152.6µA/bit</td><td>80A / 2¹⁹</td></tr>
-        <tr><td>SHUNT_CAL</td><td>~2000</td><td>13107.2×10⁶ × CURRENT_LSB × R_shunt</td></tr>
-        <tr><td>Input filter</td><td>10Ω + 10Ω + 1µF differential</td><td>~8kHz cutoff, kills ESC switching noise</td></tr>
-        <tr><td>Power pour</td><td>24mm wide, 2oz copper</td><td>Sized against 75A; real sustained load likely 40–50A</td></tr>
-        <tr><td>Connectors</td><td>XT90 - J1 female (in), J3 male (out)</td><td>~90A continuous, well above sustained load</td></tr>
+        <tr><td>Shunt</td><td>1 mΩ, 9 W, ±2% (ASR-K-7-1G)</td><td>80 A gives 80 mV, 49% of the range, which leaves room for spikes</td></tr>
+        <tr><td>Range</td><td>±163.84 mV</td><td>The finer ±40.96 mV range would run out at about 41 A</td></tr>
+        <tr><td>Filter</td><td>10 Ω + 10 Ω + 1 µF</td><td>Cuts off at about 8 kHz, to keep motor-controller noise out</td></tr>
+        <tr><td>Copper</td><td>24 mm wide, 2 oz</td><td>Sized for 75 A; the expected steady load is 40 to 50 A</td></tr>
+        <tr><td>Connectors</td><td>XT90PW</td><td>Rated for 45 A continuous, so they set the steady limit, not the copper</td></tr>
       </tbody>
     </table>
 
-    <h2>PCB design highlights</h2>
-    <ul>
-      <li>Two-layer, high-current in-line topology with a 24mm/2oz power pour sized against sustained load and a shunt/ADC range independently sized against instantaneous peak</li>
-      <li>Kelvin-sensed shunt connection: symmetric, equal-length, 0.25mm sense traces tapped at the edge of the shunt pads and routed clear of the power pour</li>
-      <li>Single continuous stitched GND pour with the precision-analog reference deliberately kept out of the main high-current return path</li>
-      <li>Clean ERC and DRC verification prior to fabrication</li>
-    </ul>
+    <h2>Layout</h2>
+    <p>
+      A 1 mΩ shunt is easy to misread, because the copper around it has resistance too. The two
+      sense traces leave from the edge of the shunt's pads, matched in length and clear of the
+      power copper, so they pick up the shunt and nothing else. The layout passes KiCad's design
+      rule check (DRC) with no errors.
+    </p>
+    <figure class="project-figure project-figure--wide">
+      <img src="../assets/img/ina228-power-monitor/pcb-layout.webp" alt="PCB layout with the shunt in the middle and thin sense traces running to the INA228" width="1600" height="757" loading="lazy" />
+      <figcaption>The layout: battery in on the left, out on the right, shunt in the middle with its sense traces running up to the INA228.</figcaption>
+    </figure>
+    <figure class="project-figure project-figure--wide">
+      <img src="../assets/img/ina228-power-monitor/schematic.webp" alt="Schematic of the INA228 power monitor" width="2400" height="645" loading="lazy" />
+      <figcaption>The schematic.</figcaption>
+    </figure>
 
-    <h2>Gallery</h2>
-    <div class="project-gallery">
-      <img src="../assets/img/ina228-power-monitor/pcb-render.png?v=2" alt="INA228 Precision Power Monitor board 3D render" />
-      <img src="../assets/img/ina228-power-monitor/pcb-layout.png" alt="INA228 Precision Power Monitor PCB layout, showing the Kelvin-sensed shunt and stitched ground pour" />
-    </div>
-    <div class="project-gallery full-width">
-      <img src="../assets/img/ina228-power-monitor/schematic.png" alt="INA228 Precision Power Monitor schematic" />
-    </div>
-
-    <h2>Design tools</h2>
     <div class="card-tech">
-      <span>TI INA228</span><span>KiCad</span><span>High-Side Current Sensing</span><span>Kelvin Sensing</span><span>Precision Analog</span>
+      <span>TI INA228</span><span>KiCad</span><span>High-side current sensing</span><span>Kelvin sensing</span>
     </div>
   </div>
 
-  <div class="project-pagination">
-    <a href="6s-uav-pdb.html" class="pagination-link prev">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Need a board designed or checked?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-pcb-design" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
+    <a href="nrf-ble-sensor-node.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
+      <span class="pagination-title">nRF52840 BLE Sensor Node</span>
+    </a>
+    <a href="6s-uav-pdb.html" class="pagination-link next">
+      <span class="pagination-label">Next →</span>
       <span class="pagination-title">6S UAV Power Distribution Board</span>
     </a>
-    <a href="../index.html#work" class="pagination-link next">
-      <span class="pagination-label">More →</span>
-      <span class="pagination-title">All Projects</span>
-    </a>
-  </div>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <div class="lightbox"><img src="" alt="" /></div>
-
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>

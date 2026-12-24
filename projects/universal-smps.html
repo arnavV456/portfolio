@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Universal Isolated SMPS - Arnav Verma</title>
-  <meta name="description" content="A 30W isolated AC-DC flyback power supply designed in KiCad 9, converting universal mains input into regulated isolated DC outputs." />
+  <title>30 W Universal Mains Power Supply - Arnav Verma</title>
+  <meta name="description" content="A 30 W flyback power supply design: 85 to 265 V AC in, 12 V at 2.5 A out. Not built, and being corrected after a check against the transformer maker's pinout." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/universal-smps.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -12,209 +12,161 @@
 
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/universal-smps.html" />
-  <meta property="og:title" content="Universal Isolated SMPS - Arnav Verma" />
-  <meta property="og:description" content="A 30W isolated AC-DC flyback power supply designed in KiCad 9, converting universal mains input into regulated isolated DC outputs." />
+  <meta property="og:title" content="30 W Universal Mains Power Supply - Arnav Verma" />
+  <meta property="og:description" content="A 30 W flyback power supply design, and what a check against the transformer maker's pinout found before any board was made." />
   <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/universal-smps/pcb-render.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Universal Isolated SMPS - Arnav Verma" />
-  <meta name="twitter:description" content="A 30W isolated AC-DC flyback power supply designed in KiCad 9, converting universal mains input into regulated isolated DC outputs." />
+  <meta name="twitter:title" content="30 W Universal Mains Power Supply - Arnav Verma" />
+  <meta name="twitter:description" content="A 30 W flyback power supply design, and what a check against the transformer maker's pinout found before any board was made." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/universal-smps/pcb-render.png" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-blue">Power Electronics</span>
-      <span class="badge badge-green">PCB Design</span>
-    </div>
-    <h1 class="project-title">Universal Isolated SMPS</h1>
-    <p class="project-tagline">
-      A 30W isolated AC-DC flyback power supply designed in KiCad 9, capable of
-      converting a universal mains input into regulated isolated DC outputs -
-      complete with EMI filtering, surge protection, isolated feedback, a custom
-      transformer footprint, and manufacturing-ready outputs.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-status">Being corrected</span>
+        <span class="badge badge-blue">Power Electronics</span>
+        <span class="badge badge-green">PCB Design</span>
+      </div>
+      <h1 class="project-title">30 W Universal Mains Power Supply</h1>
+      <p class="project-tagline">A design for a mains power supply that accepts any wall voltage and gives 12 V at 2.5 A. Not built: a check found faults that have to be fixed first.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">30W</span>
-        <span class="stat-label">Output power</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">30 W</span>
+          <span class="stat-label">Output, design target</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">85–265 V AC</span>
+          <span class="stat-label">Input</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">12 V, 2.5 A</span>
+          <span class="stat-label">Output</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/arnavV456/30W-Universal-Isolated-SMPS" target="_blank" rel="noopener" class="btn-secondary">GitHub ↗</a>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">85–265 VAC</span>
-        <span class="stat-label">Universal input</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">4 kV</span>
-      </div>
-      <div class="project-links">
-        <a href="https://github.com/arnavV456/30W-Universal-Isolated-SMPS" target="_blank" class="btn-secondary">Github Repo↗</a>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/universal-smps/board.glb?v=2" data-model-alt="Interactive 3D render of the Universal Isolated SMPS PCB">
-    <img src="../assets/img/universal-smps/board.webp?v=2" alt="Universal Isolated SMPS PCB top view" width="1400" height="980" />
+  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/universal-smps/board.glb?v=2" data-model-alt="Interactive 3D model of the 30 W Universal Mains Power Supply board">
+    <img src="../assets/img/universal-smps/board.webp?v=2" alt="30 W Universal Mains Power Supply board, 3D render" width="1400" height="980" />
     <button class="project-3d-toggle" type="button">
       <span class="project-3d-toggle-icon">⟳</span> View in 3D
     </button>
   </div>
 
   <div class="project-body">
-    <h2>Overview</h2>
-    <p>
-      This project implements a complete offline switch-mode power supply built
-      around the TOP244Y integrated PWM controller in an isolated flyback
-      topology. The design covers the full signal chain from mains input to
-      regulated isolated DC output: EMI filtering, surge protection, the
-      flyback conversion stage itself, isolated feedback, and dual regulated
-      outputs - all laid out as a manufacturing-ready two-layer PCB in KiCad 9.
-    </p>
-
-    <div class="card-tech">
-      <span>KiCad 9</span><span>TOP244Y</span><span>Flyback</span><span>Isolated Feedback</span><span>EMI Filtering</span>
+    <div class="project-alert" role="note">
+      <p><strong>Don't build this version.</strong> The transformer is wired wrongly, so the 12 V output is not safely separated from the mains.</p>
     </div>
 
-    <h2>Specifications</h2>
+    <h2>What it's meant to do</h2>
+    <p>
+      Turn mains power from any country into 12 V for electronics. It's a flyback converter: a
+      controller switches the rectified mains through a small transformer, and the transformer
+      passes the energy across without any wire joining the two sides.
+    </p>
+
+    <h2>What the check found</h2>
+    <p>
+      In December 2026 the board was compared with the pinout in the transformer maker's catalogue
+      (Myrra 74030). Three things have to change before a board can be made:
+    </p>
+    <ol class="project-steps">
+      <li><strong>Pin order.</strong> One row of transformer pins is numbered in reverse on the board, which would connect the mains side to the 12 V output</li>
+      <li><strong>Controller supply.</strong> It is taken from a winding on the output side. The transformer has a separate one for this (pins 1 and 2)</li>
+      <li><strong>Output winding.</strong> One 12 V winding is rated for 1.5 A, so 2.5 A needs both in parallel</li>
+    </ol>
+    <p>
+      The copper around the transformer then has to be re-routed with proper spacing between the
+      mains and output sides. The controller, a TOP244Y, is also no longer recommended for new
+      designs, so this is the time to replace it.
+    </p>
+
+    <h2>The design</h2>
     <table class="spec-table">
       <tbody>
-        <tr><td>Input Voltage</td><td>85–265 VAC</td></tr>
-        <tr><td>Output 1</td><td>12V @ 2.5A</td></tr>
-        <tr><td>Output Power</td><td>30W</td></tr>
-        <tr><td>Isolation</td><td>4 kV</td></tr>
-        <tr><td>Topology</td><td>Flyback</td></tr>
-        <tr><td>Controller IC</td><td>TOP244Y</td></tr>
-        <tr><td>Transformer</td><td>MYRRA 74030</td></tr>
-        <tr><td>PCB Layers</td><td>2</td></tr>
+        <tr><td>Input</td><td>Fuse, surge suppressor (MOV), common-mode choke and X/Y capacitors, then a bridge rectifier</td></tr>
+        <tr><td>Conversion</td><td>TOP244Y controller and Myrra 74030 transformer, with a snubber to clamp voltage spikes</td></tr>
+        <tr><td>Output</td><td>MBR1060 Schottky diode and an LC filter</td></tr>
+        <tr><td>Feedback</td><td>Through an optocoupler (LTV-817A) with a Zener reference</td></tr>
+        <tr><td>Board</td><td>Two layers, 84 × 111 mm, KiCad 9</td></tr>
       </tbody>
     </table>
 
-    <h2>Functional overview</h2>
+    <figure class="project-figure project-figure--wide">
+      <img src="../assets/img/universal-smps/schematic.webp" alt="Schematic of the 30 W power supply" width="2400" height="1451" loading="lazy" />
+      <figcaption>The schematic as it stands, before the corrections.</figcaption>
+    </figure>
 
-    <h3>AC Input Stage</h3>
-    <ul>
-      <li>Universal AC input with fuse protection</li>
-      <li>MOV surge suppressor</li>
-      <li>Common-mode choke</li>
-      <li>X and Y class safety capacitors for EMI suppression</li>
-    </ul>
-
-    <h3>High Voltage DC Bus</h3>
-    <ul>
-      <li>Full bridge rectifier</li>
-      <li>Bulk electrolytic capacitor for DC filtering</li>
-    </ul>
-
-    <h3>Flyback Converter</h3>
-    <ul>
-      <li>TOP244Y offline switching controller</li>
-      <li>MYRRA 74030 flyback transformer</li>
-      <li>Auxiliary winding for self-powered controller bias</li>
-    </ul>
-
-    <h3>Protection Networks</h3>
-    <ul>
-      <li>Primary RCD snubber to clamp transformer leakage spikes</li>
-      <li>Secondary RC snubber to reduce ringing and EMI</li>
-    </ul>
-
-    <h3>Output Stage</h3>
-    <ul>
-      <li>MBR1060 Schottky rectification</li>
-      <li>LC output filtering for low ripple 12V output</li>
-    </ul>
-
-    <h3>Feedback Network</h3>
-    <ul>
-      <li>LTV817A optocoupler</li>
-      <li>Zener reference network</li>
-      <li>Closed-loop isolated voltage regulation</li>
-    </ul>
-
-    <h3>Additional Output</h3>
-    <ul>
-      <li>Buck converter generating a regulated 5V rail from the 12V output</li>
-    </ul>
-
-    <h2>PCB design highlights</h2>
-    <ul>
-      <li>Two-layer PCB with custom transformer footprint and schematic symbol</li>
-      <li>Wide power traces for high-current paths</li>
-      <li>Dedicated primary HV_RETURN copper pour and separate secondary return plane</li>
-      <li>Isolation barrier maintained between primary and secondary</li>
-      <li>Creepage and clearance maintained across the isolation boundary</li>
-      <li>Optimized placement for reduced switching loop area</li>
-      <li>3D PCB model and manufacturing-ready Gerber generation</li>
-    </ul>
-
-    <h2>Gallery</h2>
-    <div class="project-gallery">
-      <img src="../assets/img/universal-smps/pcb-top.png" alt="PCB top view" />
-      <img src="../assets/img/universal-smps/pcb-bottom.png" alt="PCB bottom view" />
-      <img src="../assets/img/universal-smps/schematic.png" alt="Full schematic" />
-    </div>
-
-    <h2>Repository structure</h2>
-    <pre class="code-block"><code>Hardware/
-├── universal_30w_smps.kicad_pro
-├── universal_30w_smps.kicad_sch
-├── universal_30w_smps.kicad_pcb
-└── MYRRA.pretty/
-Manufacturing/
-├── Gerbers
-└── Drill Files
-Images/
-├── PCB_Front.png
-├── PCB_Back.png
-└── schematic.png
-3D Models/
-README.md</code></pre>
-
-    <h2>Design tools</h2>
     <div class="card-tech">
-      <span>KiCad 9</span><span>Custom KiCad Libraries</span><span>Git & GitHub</span>
+      <span>KiCad 9</span><span>Flyback</span><span>TOP244Y</span><span>EMI filtering</span>
     </div>
-
-    <h2>Future improvements</h2>
-    <ul>
-      <li>Thermal analysis</li>
-      <li>Efficiency characterization</li>
-      <li>EMI compliance testing</li>
-      <li>Hardware validation</li>
-      <li>Oscilloscope waveform measurements</li>
-      <li>Short-circuit and overload testing</li>
-    </ul>
   </div>
 
-  <div class="project-pagination">
-    <a href="container-inspection.html" class="pagination-link prev">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Need a board designed or checked?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-pcb-design" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
+    <a href="disaster-scout-quadcopter.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
-      <span class="pagination-title">Autonomous Container Inspection Drone</span>
+      <span class="pagination-title">Disaster Victim Scouting Quadcopter</span>
     </a>
-    <a href="usb-radio-interface.html" class="pagination-link next">
+    <a href="disaster-response-uav.html" class="pagination-link next">
       <span class="pagination-label">Next →</span>
-      <span class="pagination-title">Isolated USB Radio-to-PC Interface</span>
+      <span class="pagination-title">Autonomous Heavy-Lift UAV for Disaster Response</span>
     </a>
-  </div>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <div class="lightbox"><img src="" alt="" /></div>
-
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>

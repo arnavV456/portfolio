@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>6S UAV Power Distribution Board - Arnav Verma</title>
-  <meta name="description" content="A 6S UAV power distribution board with reverse-polarity and transient protection, dual regulated 5A rails, and a raw ESC power bus sized for 80A combined trunk current." />
+  <meta name="description" content="A power distribution board for a 6S drone: an ESC bus designed for 80 A, and two protected 5 A supplies for the onboard computer and servos." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/6s-uav-pdb.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -13,137 +13,155 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/6s-uav-pdb.html" />
   <meta property="og:title" content="6S UAV Power Distribution Board - Arnav Verma" />
-  <meta property="og:description" content="A 6S UAV power distribution board with reverse-polarity and transient protection, dual regulated 5A rails, and a raw ESC power bus sized for 80A combined trunk current." />
+  <meta property="og:description" content="A power distribution board for a 6S drone: an ESC bus designed for 80 A and two protected 5 A supplies." />
   <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/6s-uav-pdb/pcb-render.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="6S UAV Power Distribution Board - Arnav Verma" />
-  <meta name="twitter:description" content="A 6S UAV power distribution board with reverse-polarity and transient protection, dual regulated 5A rails, and a raw ESC power bus sized for 80A combined trunk current." />
+  <meta name="twitter:description" content="A power distribution board for a 6S drone: an ESC bus designed for 80 A and two protected 5 A supplies." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/6s-uav-pdb/pcb-render.png" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-green">PCB Design</span>
-      <span class="badge badge-blue">Power Electronics</span>
-      <span class="badge badge-status">Design stage</span>
-    </div>
-    <h1 class="project-title">6S UAV Power Distribution Board</h1>
-    <p class="project-tagline">
-      A 6S UAV power distribution board with reverse-polarity and transient
-      protection, dual independently regulated 5A rails, and a raw ESC power
-      bus sized for 80A combined trunk current.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-status">Design stage</span>
+        <span class="badge badge-green">PCB Design</span>
+        <span class="badge badge-blue">Power Electronics</span>
+      </div>
+      <h1 class="project-title">6S UAV Power Distribution Board</h1>
+      <p class="project-tagline">Takes a 6S battery and splits it two ways: straight to the motors at up to 80 A, and through protection to two 5 A supplies for the computer and servos.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">80A</span>
-        <span class="stat-label">Combined trunk current</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">80 A</span>
+          <span class="stat-label">ESC bus, design target</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">2 × 5 A</span>
+          <span class="stat-label">Regulated supplies</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">75 × 68 mm</span>
+          <span class="stat-label">Four-layer board</span>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">2× TPS5450</span>
-        <span class="stat-label">Regulated 5A rails</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">6S</span>
-        <span class="stat-label">Battery input</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/6s-uav-pdb/board.glb?v=2" data-model-alt="Interactive 3D render of the 6S UAV Power Distribution Board PCB">
-    <img src="../assets/img/6s-uav-pdb/board.webp?v=2" alt="6S UAV Power Distribution Board 3D render" width="1359" height="1095" />
+  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/6s-uav-pdb/board.glb?v=2" data-model-alt="Interactive 3D model of the 6S UAV Power Distribution Board">
+    <img src="../assets/img/6s-uav-pdb/board.webp?v=2" alt="6S UAV Power Distribution Board, 3D render" width="1359" height="1095" />
     <button class="project-3d-toggle" type="button">
       <span class="project-3d-toggle-icon">⟳</span> View in 3D
     </button>
   </div>
 
   <div class="project-body">
-    <p style="font-size:0.85rem; color:var(--text-muted); border-left: 2px solid var(--border); padding-left: 0.85rem; margin-bottom: 2rem;">
-      Currently at the design stage - schematic and PCB layout complete, not yet fabricated.
+    <p class="project-note">
+      Design stage: the schematic and layout are finished, and no board has been made yet.
     </p>
 
-    <h2>Overview</h2>
+    <h2>Two paths from one battery</h2>
     <p>
-      Designed a 6S power distribution board for a UAV, splitting power into
-      three paths: a protected and regulated stage for onboard compute and
-      servos, and a raw, high-current stage feeding the ESCs directly.
+      The motor controllers need raw battery power and a lot of it. The computer and servos need
+      steady, protected supplies. Splitting them right after the battery connector helps keep motor
+      noise out of the electronics.
     </p>
+
+    <h2>Motor power</h2>
+    <ul>
+      <li>Battery voltage goes straight to four ESC connectors, 20 A per motor and 80 A in total</li>
+      <li>Wide copper on the outer layers, designed as 2 oz, carries the main current</li>
+    </ul>
+
+    <h2>Protected supplies</h2>
+    <ul>
+      <li><strong>5 V, 5 A</strong> for the onboard computer (RDK X3)</li>
+      <li><strong>5, 7.4 or 12 V, 5 A</strong> for the servos that move the gimbal and release the payload. The voltage is set with a solder jumper</li>
+      <li>Each uses a TPS5450 converter, with the inductor and capacitors worked out for a 6S battery instead of copied from the datasheet's 12 V example</li>
+    </ul>
 
     <h2>Input protection</h2>
-    <h3>Reverse-Polarity Protection</h3>
-    <ul>
-      <li>ROHM RD3L01BATTL1 P-channel MOSFET (60V, 10A, 65mΩ RDS(on)), high-side switching topology</li>
-    </ul>
-    <h3>Gate Protection Network</h3>
-    <ul>
-      <li>10kΩ pull-down resistor + SMBJ5352B 15V Zener clamp - added after identifying that a bare pull-down would drive the gate beyond its rated VGS at full 6S charge voltage</li>
-    </ul>
-    <h3>Overcurrent Protection</h3>
-    <ul>
-      <li>SFE2150 fast-acting fuse (15A/250V, 1808 SMD)</li>
-    </ul>
-    <h3>Transient Suppression</h3>
-    <ul>
-      <li>SMBJ26A unidirectional TVS diode (26V standoff, 42.1V clamp), clamping voltage spikes from ESC back-EMF before they reach the regulated rails</li>
-    </ul>
-
-    <h2>Regulated power rails</h2>
+    <table class="spec-table">
+      <thead>
+        <tr><th>Against</th><th>Part</th><th>Note</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Reversed battery</td><td>RD3L01BATTL1 MOSFET (60 V)</td><td>A 15 V Zener keeps its gate within limits: a bare pull-down would have exceeded them on a full battery</td></tr>
+        <tr><td>Overcurrent</td><td>SFE2150 fuse (15 A)</td><td>Fast-acting</td></tr>
+        <tr><td>Voltage spikes</td><td>SMBJ26A surge diode</td><td>See below</td></tr>
+      </tbody>
+    </table>
     <p>
-      Two independently regulated 5A rails, each built around a TPS5450DDA
-      (36V, 5A, non-synchronous buck, PowerPAD SOIC-8):
+      One point is still open. At its full rated pulse the surge diode lets through 42.1 V, and the
+      converters' absolute limit is 40 V, so this part of the input needs another look before a
+      board is made.
     </p>
-    <ul>
-      <li>Rail 1 - Fixed 5V/5A: dedicated to onboard companion compute (RDK X3)</li>
-      <li>Rail 2 - Solder-jumper selectable 5V / 7.4V / 12V: feeds the servo bus (payload release + gimbal), with the output set via a 3-position solder-jumper feedback divider so the exact voltage can be chosen at assembly time without a schematic change</li>
-    </ul>
-    <p>Shared design details across both rails:</p>
-    <ul>
-      <li>Inductor and output capacitor values recalculated from the TPS5450's own datasheet design equations for the board's real 6S operating voltage, not copied from the datasheet's 12V worked example</li>
-      <li>Catch diode: PDS540-13 (Diodes Inc., 40V/5A Schottky)</li>
-      <li>Inductor: Panasonic ETQP5M330YFC (32.5µH, 7.6A Isat, AEC-Q200 automotive-qualified, low-buzz metal composite core for vibration resistance)</li>
-      <li>Both rails draw from the protected bus downstream of the reverse-polarity/fuse/TVS stage - never directly off raw battery voltage</li>
-    </ul>
-
-    <h2>ESC and motor power distribution</h2>
-    <ul>
-      <li>Raw, unregulated battery bus feeding four ESC connectors - deliberately unprotected on this branch, matching common industry practice</li>
-      <li>Sized for 80A combined trunk current, 20A per motor branch</li>
-      <li>High-current pad footprints and 2oz outer-layer copper, hand-sized against buck-converter and connector current-carrying references for the 80A trunk load</li>
-    </ul>
 
     <div class="card-tech">
-      <span>TPS5450</span><span>RD3L01BATTL1</span><span>KiCad</span><span>High-Current PCB</span><span>Power Electronics</span>
+      <span>TPS5450</span><span>RD3L01BATTL1</span><span>KiCad</span><span>High-current PCB</span>
     </div>
   </div>
 
-  <div class="project-pagination">
-    <a href="esp32-flight-controller.html" class="pagination-link prev">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Need a board designed or checked?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-pcb-design" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
+    <a href="ina228-power-monitor.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
-      <span class="pagination-title">ESP32 Brushed Quadcopter Flight Controller</span>
-    </a>
-    <a href="ina228-power-monitor.html" class="pagination-link next">
-      <span class="pagination-label">Next →</span>
       <span class="pagination-title">INA228 Precision Power Monitor</span>
     </a>
-  </div>
+    <a href="usb-pd-trigger.html" class="pagination-link next">
+      <span class="pagination-label">Next →</span>
+      <span class="pagination-title">USB-C Power Delivery Trigger Board</span>
+    </a>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>

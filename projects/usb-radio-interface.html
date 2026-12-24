@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Isolated USB Radio-to-PC Interface - Arnav Verma</title>
-  <meta name="description" content="A fully-isolated USB-to-radio interface board designed for a commercial telecom client, with drop-in Asterisk chan_usbradio compatibility." />
+  <meta name="description" content="Client work: a four-layer board that connects a two-way radio to a computer over USB while keeping the two electrically separate. Works with Linux, Windows and Asterisk chan_usbradio." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/usb-radio-interface.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -13,114 +13,147 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/usb-radio-interface.html" />
   <meta property="og:title" content="Isolated USB Radio-to-PC Interface - Arnav Verma" />
-  <meta property="og:description" content="A fully-isolated USB-to-radio interface board designed for a commercial telecom client, with drop-in Asterisk chan_usbradio compatibility." />
+  <meta property="og:description" content="A board that connects a two-way radio to a computer over USB while keeping the two electrically separate. Designed for a commercial telecom client." />
   <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/usb-radio-interface/pcb-render.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Isolated USB Radio-to-PC Interface - Arnav Verma" />
-  <meta name="twitter:description" content="A fully-isolated USB-to-radio interface board designed for a commercial telecom client, with drop-in Asterisk chan_usbradio compatibility." />
+  <meta name="twitter:description" content="A board that connects a two-way radio to a computer over USB while keeping the two electrically separate. Designed for a commercial telecom client." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/usb-radio-interface/pcb-render.png" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-accent">Flagship</span>
-      <span class="badge badge-client">Client work</span>
-      <span class="badge badge-green">PCB Design</span>
-    </div>
-    <h1 class="project-title">Isolated USB Radio-to-PC Interface</h1>
-    <p class="project-tagline">
-      A fully-isolated USB-to-radio interface board designed for a commercial
-      telecom client, built for drop-in compatibility with Asterisk
-      chan_usbradio.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-accent">Flagship</span>
+        <span class="badge badge-client">Client work</span>
+        <span class="badge badge-green">PCB Design</span>
+      </div>
+      <h1 class="project-title">Isolated USB Radio-to-PC Interface</h1>
+      <p class="project-tagline">A board that connects a two-way radio to a computer over USB, while keeping the two electrically separate. Designed for a commercial telecom client.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">ADuM3160</span>
-        <span class="stat-label">USB isolation</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">160 × 65 mm</span>
+          <span class="stat-label">Four-layer board</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Isolated sections</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">Linux and Windows</span>
+          <span class="stat-label">Push-to-talk control</span>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">CM119B</span>
-        <span class="stat-label">Audio codec</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">JLCPCB</span>
-        <span class="stat-label">Manufacturing-ready</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/usb-radio-interface/board.glb?v=2" data-model-alt="Interactive 3D render of the Isolated USB Radio-to-PC Interface PCB">
-    <img src="../assets/img/usb-radio-interface/board.webp?v=2" alt="Isolated USB Radio-to-PC Interface board 3D render" width="1400" height="692" />
+  <div class="project-cover project-cover--board project-cover--toggle" data-model-src="../assets/models/usb-radio-interface/board.glb?v=2" data-model-alt="Interactive 3D model of the Isolated USB Radio-to-PC Interface board">
+    <img src="../assets/img/usb-radio-interface/board.webp?v=2" alt="Isolated USB Radio-to-PC Interface board, 3D render" width="1400" height="692" />
     <button class="project-3d-toggle" type="button">
       <span class="project-3d-toggle-icon">⟳</span> View in 3D
     </button>
   </div>
 
   <div class="project-body">
-    <p style="font-size:0.85rem; color:var(--text-muted); border-left: 2px solid var(--border); padding-left: 0.85rem; margin-bottom: 2rem;">
-      This was a freelance engagement for a commercial telecom client. Client and end-use details are confidential - the summary below covers the engineering scope only.
+    <p class="project-note">
+      Paid client work. The client and what the board is used for are confidential, so this page
+      covers the engineering only.
     </p>
 
-    <h2>Overview</h2>
+    <h2>The problem</h2>
     <p>
-      Designed a fully-isolated USB-to-radio interface board for a commercial
-      telecom client, combining ADuM3160 USB isolation, a CM119B audio codec,
-      and an FT231X UART bridge with dual-OS PTT/COR control - Linux HID GPIO
-      on one side and Windows FTDI modem lines on the other - for drop-in
-      compatibility with Asterisk chan_usbradio.
+      A radio wired straight to a computer shares its ground. Noise from the computer gets into
+      the audio, and a fault on one side can damage the other. The client needed a USB connection
+      that keeps them apart and works with chan_usbradio, the USB radio driver for the Asterisk
+      phone system.
     </p>
 
-    <h2>Key features</h2>
+    <h2>What the board does</h2>
     <ul>
-      <li>ADuM3160-based USB isolation barrier</li>
-      <li>CM119B audio codec for radio audio I/O</li>
-      <li>FT231X UART bridge for control and data</li>
-      <li>Dual-OS PTT/COR control: Linux HID GPIO and Windows FTDI modem lines</li>
-      <li>Drop-in compatibility with Asterisk chan_usbradio</li>
+      <li><strong>Audio:</strong> a CM119B sound chip carries radio audio in both directions</li>
+      <li><strong>Push-to-talk:</strong> the computer can key the radio (PTT) and see when it is receiving (COR), through the sound chip on Linux and the serial chip on Windows</li>
+      <li><strong>Data:</strong> an FT231X gives the radio a serial port</li>
+      <li><strong>Isolation:</strong> USB crosses through an ADuM3160, audio through transformers and control signals through optocouplers, so no wire joins the computer's ground to the radio's</li>
     </ul>
 
-    <h2>Manufacturing and delivery</h2>
+    <h2>Details that mattered</h2>
     <ul>
-      <li>Manufacturing-ready KiCad package: schematic, PCB, Gerbers, BOM/CPL, and panel drilling drawings</li>
-      <li>Delivered for JLCPCB fabrication</li>
-      <li>Resolved isolation-barrier creepage/clearance and thermal/signal-integrity considerations</li>
-      <li>Verified alternate/second-source components (CM108 family, genuine-vs-counterfeit FTDI) for supply resilience</li>
+      <li>Computer, logic and radio sections are kept at least 2 mm apart on all four layers, and each has its own supply</li>
+      <li>Second sources checked for the parts that are hard to buy, including the CM108 family, and how to tell a genuine FTDI chip from a copy</li>
     </ul>
+
+    <h2>What I delivered</h2>
+    <p>
+      A KiCad package ready to order from JLCPCB: schematic, layout, Gerbers, parts list (BOM),
+      placement file (CPL) and drilling drawings for the enclosure's panels.
+    </p>
 
     <div class="card-tech">
-      <span>ADuM3160</span><span>CM119B</span><span>FT231X</span><span>KiCad</span><span>JLCPCB</span><span>chan_usbradio</span>
+      <span>KiCad</span><span>ADuM3160</span><span>CM119B</span><span>FT231X</span><span>JLCPCB</span><span>chan_usbradio</span>
     </div>
   </div>
 
-  <div class="project-pagination">
-    <a href="universal-smps.html" class="pagination-link prev">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Need a board designed or checked?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-pcb-design" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
+    <a href="container-inspection.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
-      <span class="pagination-title">Universal Isolated SMPS</span>
+      <span class="pagination-title">Autonomous Container Inspection Drone</span>
     </a>
-    <a href="nrf-ble-sensor-node.html" class="pagination-link next">
+    <a href="mavforge.html" class="pagination-link next">
       <span class="pagination-label">Next →</span>
-      <span class="pagination-title">nRF52840 BLE Sensor Node</span>
+      <span class="pagination-title">MAVForge: tooling for custom MAVLink messages</span>
     </a>
-  </div>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Disaster Victim Scouting Quadcopter - Arnav Verma</title>
-  <meta name="description" content="Fast wide-area search quadcopter with onboard victim detection, geotagging targets for a companion heavy-payload delivery drone." />
+  <meta name="description" content="A light search quadcopter that looks for people with an onboard camera and Raspberry Pi. The scouting half of a two-drone disaster-response system, in progress." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/disaster-scout-quadcopter.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -13,129 +13,133 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/disaster-scout-quadcopter.html" />
   <meta property="og:title" content="Disaster Victim Scouting Quadcopter - Arnav Verma" />
-  <meta property="og:description" content="Fast wide-area search quadcopter with onboard victim detection, geotagging targets for a companion heavy-payload delivery drone." />
-  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-scout-quadcopter/cover.jpeg" />
+  <meta property="og:description" content="A light search quadcopter that looks for people with an onboard camera. The scouting half of a two-drone disaster-response system, in progress." />
+  <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-scout-quadcopter/cover.jpeg?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Disaster Victim Scouting Quadcopter - Arnav Verma" />
-  <meta name="twitter:description" content="Fast wide-area search quadcopter with onboard victim detection, geotagging targets for a companion heavy-payload delivery drone." />
-  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-scout-quadcopter/cover.jpeg" />
+  <meta name="twitter:description" content="A light search quadcopter that looks for people with an onboard camera. The scouting half of a two-drone disaster-response system, in progress." />
+  <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/disaster-scout-quadcopter/cover.jpeg?v=2" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-green">Embedded</span>
-      <span class="badge badge-blue">UAV</span>
-    </div>
-    <h1 class="project-title">Disaster Victim Scouting Quadcopter</h1>
-    <p class="project-tagline">
-      A fast, lightweight quadcopter that scans large disaster-affected areas,
-      detects victims onboard in real time, and geotags their locations for a
-      companion heavy-payload drone to deliver medkits and supplies.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-status">In progress</span>
+        <span class="badge badge-blue">UAV</span>
+        <span class="badge badge-green">Embedded</span>
+      </div>
+      <h1 class="project-title">Disaster Victim Scouting Quadcopter</h1>
+      <p class="project-tagline">A light, fast quadcopter that searches a wide area for people with its own camera and computer. The first half of a two-drone system.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">14"</span>
-        <span class="stat-label">Glass fiber props</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">14 inch</span>
+          <span class="stat-label">Glass-fibre propellers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">360 KV</span>
+          <span class="stat-label">5010 motors</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">Raspberry Pi</span>
+          <span class="stat-label">Onboard detection</span>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">360KV</span>
-        <span class="stat-label">5010 motors</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">Pi + Cam</span>
-        <span class="stat-label">Onboard detection</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
   <div class="project-cover">
-    <img src="../assets/img/disaster-scout-quadcopter/cover.webp" alt="Disaster Victim Scouting Quadcopter" width="1400" height="788" />
+    <img src="../assets/img/disaster-scout-quadcopter/cover.webp?v=2" alt="The quadcopter on a workbench, seen from above, with its autopilot and wiring exposed" width="1400" height="783" />
   </div>
 
   <div class="project-body">
-    <h2>Overview</h2>
+    <h2>Why two drones</h2>
     <p>
-      This quadcopter is the scouting half of a two-drone disaster response
-      system. Built around 5010 360KV motors on 14-inch glass fiber propellers,
-      it's tuned for speed and range over payload capacity so it can cover large
-      search areas quickly. An onboard Raspberry Pi with a camera module runs a
-      real-time detection model against the live feed, and confirmed victim
-      detections are geotagged with GPS coordinates and handed off to a
-      companion heavy-payload drone for medkit and supply delivery to those
-      exact locations.
-    </p>
-
-    <div class="card-tech">
-      <span>Raspberry Pi</span><span>Computer Vision</span><span>ArduPilot</span>
-    </div>
-
-    <h2>Mission requirements</h2>
-    <ul>
-      <li>Wide-area coverage at speed, prioritizing range and flight time over payload</li>
-      <li>Onboard, real-time victim detection without ground-station dependency</li>
-      <li>Accurate GPS geotagging of each detection for handoff to the delivery drone</li>
-      <li>Reliable operation over disaster terrain where comms and GPS may be degraded</li>
-    </ul>
-
-    <h2>Architecture</h2>
-    <p>
-      The Raspberry Pi runs the detection model against the camera feed in
-      flight, and each confirmed detection is timestamped and geotagged against
-      the flight controller's GPS fix. Rather than carrying delivery payload
-      itself, this airframe stays light and fast purely for search - the
-      resulting coordinate list is passed to a separate heavy-payload drone,
-      which flies directly to the marked locations to deliver medkits or other
+      A drone that searches and also carries supplies has to compromise: the payload costs it speed
+      and range. So this one carries only a camera and a computer and covers ground quickly, and a
+      heavy-lift drone like <a href="disaster-response-uav.html">this one</a> follows with the
       supplies.
     </p>
 
-    <h2>System role</h2>
-    <ul>
-      <li>Scout drone: wide-area search, onboard detection, GPS geotagging (this build)</li>
-      <li>Payload drone: heavy-lift delivery to marked coordinates (companion system)</li>
-      <li>Two airframes specialized for search and delivery respectively, rather than one drone doing both</li>
-    </ul>
+    <h2>How it's meant to work</h2>
+    <ol class="project-steps">
+      <li>The quadcopter flies over the search area</li>
+      <li>A Raspberry Pi checks the camera picture for people, on board, so it doesn't depend on a ground station</li>
+      <li>Each find is saved with its time and GPS position</li>
+      <li>The list of positions goes to the heavy-lift drone</li>
+    </ol>
 
-    <h2>Status</h2>
+    <h2>Where it stands</h2>
     <p>
-      Airframe and motor/prop combo selected for search speed and endurance;
-      onboard detection pipeline running on the Raspberry Pi with GPS geotagging
-      of detections in progress.
+      The airframe is built, with motors and propellers chosen for speed and range, and detection
+      runs on the Raspberry Pi. Tagging each find with its GPS position is still in progress.
     </p>
 
-    <!-- add a .project-gallery block here once flight test / detection screenshots exist -->
+    <div class="card-tech">
+      <span>Raspberry Pi</span><span>Computer vision</span><span>ArduPilot</span>
+    </div>
   </div>
 
-  <div class="project-pagination">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Want your drone to fly its mission on its own?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-drone-autonomy" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
     <a href="usb-pd-trigger.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
       <span class="pagination-title">USB-C Power Delivery Trigger Board</span>
     </a>
-    <a href="fhss-radio.html" class="pagination-link next">
+    <a href="universal-smps.html" class="pagination-link next">
       <span class="pagination-label">Next →</span>
-      <span class="pagination-title">Custom FHSS Radio Link for UAV Swarms</span>
+      <span class="pagination-title">30 W Universal Mains Power Supply</span>
     </a>
-  </div>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <div class="lightbox"><img src="" alt="" /></div>
-
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="style.css?v=20261223e" />
+  <link rel="stylesheet" href="style.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -19,8 +19,17 @@
 <body>
   <nav class="nav">
     <a href="./" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="projects.html">Work</a></li>
+      <li><a href="./#services">Services</a></li>
+      <li><a href="writing.html">Writing</a></li>
+      <li><a href="./#about">About</a></li>
+    </ul>
     <div class="nav-right">
-      <a href="resume.pdf" class="nav-resume" target="_blank" rel="noopener">Resume ↗</a>
+      <a href="./#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 
@@ -30,13 +39,21 @@
     <p class="page-sub">The link may be old or mistyped. My projects and services are still here.</p>
     <div class="hero-actions">
       <a href="projects.html" class="btn-primary">See all projects</a>
-      <a href="./#services" class="btn-link">Services →</a>
-      <a href="./#contact" class="btn-link">Contact →</a>
+      <a href="./" class="btn-link">Home →</a>
     </div>
   </main>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="./#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
+
+  <script src="main.js?v=20261224a"></script>
 </body>
 </html>

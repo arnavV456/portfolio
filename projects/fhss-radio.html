@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Custom FHSS Radio Link for UAV Swarms - Arnav Verma</title>
-  <meta name="description" content="Frequency-hopping spread spectrum radio link built from scratch on ESP32 and Ra-02 SX1278 LoRa modules." />
+  <meta name="description" content="A telemetry radio link that hops between 16 channels 20 times a second, built on ESP32 and SX1278 LoRa modules and checked on a HackRF waterfall. Bench tested with no packets lost." />
   <link rel="canonical" href="https://arnavv456.github.io/portfolio/projects/fhss-radio.html" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
@@ -13,111 +13,150 @@
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://arnavv456.github.io/portfolio/projects/fhss-radio.html" />
   <meta property="og:title" content="Custom FHSS Radio Link for UAV Swarms - Arnav Verma" />
-  <meta property="og:description" content="Frequency-hopping spread spectrum radio link built from scratch on ESP32 and Ra-02 SX1278 LoRa modules." />
+  <meta property="og:description" content="A telemetry radio link that hops between 16 channels 20 times a second, built on ESP32 and LoRa modules and tested on the bench." />
   <meta property="og:image" content="https://arnavv456.github.io/portfolio/assets/img/fhss-radio/cover.jpeg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Custom FHSS Radio Link for UAV Swarms - Arnav Verma" />
-  <meta name="twitter:description" content="Frequency-hopping spread spectrum radio link built from scratch on ESP32 and Ra-02 SX1278 LoRa modules." />
+  <meta name="twitter:description" content="A telemetry radio link that hops between 16 channels 20 times a second, built on ESP32 and LoRa modules and tested on the bench." />
   <meta name="twitter:image" content="https://arnavv456.github.io/portfolio/assets/img/fhss-radio/cover.jpeg" />
 
-  <link rel="stylesheet" href="../style.css?v=20261223e" />
-  <link rel="stylesheet" href="../project.css?v=20261223e" />
+  <link rel="stylesheet" href="../style.css?v=20261224a" />
+  <link rel="stylesheet" href="../project.css?v=20261224a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <nav class="project-nav">
-    <a href="../projects.html" class="back-link">← All projects</a>
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo">ARNAV VERMA</a>
+    <ul class="nav-links">
+      <li><a href="../projects.html" aria-current="true">Work</a></li>
+      <li><a href="../index.html#services">Services</a></li>
+      <li><a href="../writing.html">Writing</a></li>
+      <li><a href="../index.html#about">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </nav>
 
-  <header class="project-header">
-    <div class="project-badges">
-      <span class="badge badge-blue">UAV</span>
-      <span class="badge badge-green">Embedded</span>
-    </div>
-    <h1 class="project-title">Custom FHSS Radio Link for UAV Swarms</h1>
-    <p class="project-tagline">
-      A frequency-hopping spread spectrum (FHSS) radio link built from scratch using
-      Ra-02 SX1278 LoRa modules and RadioLib on ESP32, designed for resilient,
-      jam-resistant telemetry across UAV swarms.
-    </p>
+  <main id="main">
+    <header class="project-header">
+      <a href="../projects.html" class="back-link">← All projects</a>
+      <div class="project-badges">
+        <span class="badge badge-status">Tested on the bench</span>
+        <span class="badge badge-green">Embedded</span>
+        <span class="badge badge-blue">UAV</span>
+      </div>
+      <h1 class="project-title">Custom FHSS Radio Link for UAV Swarms</h1>
+      <p class="project-tagline">A telemetry radio link that hops between 16 channels 20 times a second, so one blocked channel doesn't stop it. Built from scratch for groups of drones.</p>
 
-    <div class="project-meta">
-      <div class="stat">
-        <span class="stat-num">2026</span>
-        <span class="stat-label">Timeline</span>
+      <div class="project-meta">
+        <div class="stat">
+          <span class="stat-num">16</span>
+          <span class="stat-label">Channels</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">20 per second</span>
+          <span class="stat-label">Channel hops</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">~4800 bit/s</span>
+          <span class="stat-label">After hopping and sync overhead</span>
+        </div>
       </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">Zero packet loss</span>
-        <span class="stat-label">Bench range, SF7/BW250</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-num">~4800 bps</span>
-        <span class="stat-label">Effective throughput</span>
-      </div>
-    </div>
-  </header>
+    </header>
 
   <div class="project-cover">
-    <img src="../assets/img/fhss-radio/cover.webp" alt="FHSS radio link hardware setup" width="1400" height="788" />
+    <img src="../assets/img/fhss-radio/cover.webp" alt="Two breadboards, each with an ESP32, a LoRa module and an antenna" width="1400" height="788" />
   </div>
 
   <div class="project-body">
-    <h2>Overview</h2>
+    <h2>The problem</h2>
     <p>
-      Built a frequency-hopping spread spectrum radio link from scratch using Ra-02
-      SX1278 LoRa modules and RadioLib on ESP32. The link was designed as a
-      resilient telemetry backbone for UAV swarms operating in RF-congested or
-      contested environments.
+      A radio that stays on one channel can be drowned out by a single strong signal. Hopping
+      between channels (frequency-hopping spread spectrum, FHSS) avoids that, but both ends have
+      to hop at the same moment and stay in step as their clocks drift.
+    </p>
+
+    <h2>What I built</h2>
+    <ul>
+      <li><strong>Hopping:</strong> 16 channels in a pseudorandom order from a shift-register sequence (LFSR), 20 hops a second</li>
+      <li><strong>Starting together:</strong> a handshake that puts the transmitter and receiver in step</li>
+      <li><strong>Staying together:</strong> regular sync beacons that correct for clock drift</li>
+      <li><strong>Hardware:</strong> ESP32 boards with Ra-02 LoRa modules (SX1278), using the RadioLib library</li>
+    </ul>
+
+    <h2>Seeing the hops</h2>
+    <p>
+      I watched the link on a HackRF One, a radio receiver that shows a whole band at once. In the
+      waterfall below, time runs down the screen and each short mark is a transmission: they land
+      on separate channels, one after another.
+    </p>
+    <div class="project-figure project-figure--wide project-figure--pair">
+      <figure>
+        <img src="../assets/img/fhss-radio/hops-waterfall.webp" alt="Waterfall display with short marks spread over several separate channels" width="1280" height="720" loading="lazy" />
+        <figcaption>The hops on the HackRF waterfall</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/fhss-radio/bench.webp" alt="Bench setup: two ESP32 and LoRa boards beside a HackRF One and a laptop" width="1280" height="720" loading="lazy" />
+        <figcaption>The bench: both ends of the link, and the HackRF listening</figcaption>
+      </figure>
+    </div>
+
+    <h2>Result</h2>
+    <p>
+      At bench range no packets were lost, using spreading factor 7 and 250 kHz of bandwidth, and
+      the link carried about 4800 bits per second after hopping and sync overhead. These are bench
+      results, not a range test.
     </p>
 
     <div class="card-tech">
-      <span>LoRa</span><span>SX1278</span><span>FHSS</span><span>ESP32</span><span>HackRF One</span>
+      <span>LoRa</span><span>SX1278</span><span>FHSS</span><span>ESP32</span><span>RadioLib</span><span>HackRF One</span>
     </div>
-
-    <h2>Implementation</h2>
-    <ul>
-      <li>16-channel LFSR-based pseudorandom hop sequence at 20 hops/sec</li>
-      <li>Startup sync handshake between transmitter and receiver</li>
-      <li>Embedded periodic resync beacons for long-term clock drift correction</li>
-      <li>Hop behavior validated visually on a HackRF One waterfall display</li>
-    </ul>
-
-    <h2>Gallery</h2>
-    <div class="project-gallery">
-      <img src="../assets/img/fhss-radio/01.png" alt="Hopping visualized and confirmed in GQRX using HackRF One" />
-      <img src="../assets/img/fhss-radio/02.jpeg" alt="HackRF waterfall showing hop pattern" />
-      <img src="../assets/img/fhss-radio/03.jpeg" alt="Bench setup" />
-    </div>
-
-    <h2>Results</h2>
-    <p>
-      Achieved zero packet loss at bench range using SF7/BW250 settings, with an
-      effective throughput of roughly 4800 bps after hop and sync overhead.
-    </p>
   </div>
 
-  <div class="project-pagination">
-    <a href="disaster-response-uav.html" class="pagination-link prev">
+  <aside class="project-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">Need electronics or firmware for a project like this?</h2>
+      <p>Tell me what it has to do. Scope and price are agreed before I start.</p>
+    </div>
+    <div class="project-cta-actions">
+      <a href="../index.html#contact" class="btn-primary">Request a quote</a>
+      <a href="../index.html#service-pcb-design" class="btn-link">What's included →</a>
+    </div>
+  </aside>
+  </main>
+
+  <nav class="project-pagination" aria-label="More projects">
+    <a href="mavforge.html" class="pagination-link prev">
       <span class="pagination-label">← Previous</span>
-      <span class="pagination-title">Fully Autonomous Heavy-Lift UAV for Disaster Response</span>
+      <span class="pagination-title">MAVForge: tooling for custom MAVLink messages</span>
     </a>
-    <a href="container-inspection.html" class="pagination-link next">
+    <a href="esp32-flight-controller.html" class="pagination-link next">
       <span class="pagination-label">Next →</span>
-      <span class="pagination-title">Autonomous Container Inspection Drone</span>
+      <span class="pagination-title">ESP32 Brushed Quadcopter Flight Controller</span>
     </a>
-  </div>
+  </nav>
 
   <footer class="footer">
-    <span>© 2026 Arnav Verma</span>
+    <span>© Arnav Verma</span>
+    <ul class="footer-links">
+      <li><a href="../index.html#contact">Contact</a></li>
+      <li><a href="https://github.com/arnavV456" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/arnav-verma-826028280/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01e00dc58939ea215e?mp_source=share" target="_blank" rel="noopener">Upwork</a></li>
+      <li><a href="../resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+    </ul>
   </footer>
 
-  <div class="lightbox"><img src="" alt="" /></div>
-
-  <script src="../main.js?v=20261223e"></script>
+  <script src="../main.js?v=20261224a"></script>
 </body>
 </html>
