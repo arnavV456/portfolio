@@ -1,0 +1,3 @@
+# Keep the repository README out of the published site.
+exclude:
+  - README.md
